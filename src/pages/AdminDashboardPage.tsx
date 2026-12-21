@@ -28,9 +28,19 @@ interface ClickStats {
   jobs: { id: number; title: string; company: string; total: number; last7: number }[];
 }
 
-type TabId = 'jobs' | 'pending' | 'trash' | 'applications' | 'alerts' | 'contacts' | 'talent' | 'tokens' | 'external' | 'clicks';
+type TabId = 'jobs' | 'pending' | 'trash' | 'applications' | 'alerts' | 'contacts' | 'talent' | 'tokens' | 'create' | 'clicks';
+
+const PLAN_LABELS: Record<string, string> = {
+  post: 'Standard',
+  featured: 'Featured',
+  promote: 'Promote',
+  campaign: 'Campaign',
+  partnership: 'Partnership',
+};
 
 const emptyExternalForm = {
+  isExternal: true as boolean,
+  plan: 'post' as string,
   title: '',
   company: '',
   location: '',
@@ -64,8 +74,14 @@ export function AdminDashboardPage() {
   const [generatedToken, setGeneratedToken] = useState('');
 
   const [externalForm, setExternalForm] = useState(emptyExternalForm);
-  const [externalSaving, setExternalSaving] = useState(false);
   const [externalSaved, setExternalSaved] = useState(false);
+
+  // confirmation dialog before anything goes live
+  const [confirmDialog, setConfirmDialog] = useState<
+    null | { kind: 'create' } | { kind: 'approve'; job: Job }
+  >(null);
+  const [publishing, setPublishing] = useState(false);
+  const [pendingPlans, setPendingPlans] = useState<Record<number, string>>({});
 
   // ---------- auth ----------
 
@@ -152,8 +168,12 @@ export function AdminDashboardPage() {
     fetchAll();
   };
 
-  const handleApprove = async (id: number) => {
-    const res = await authFetch(`/api/admin/jobs/${id}/approve`, { method: 'POST' });
+  const approveListing = async (job: Job) => {
+    const res = await authFetch(`/api/admin/jobs/${job.id}/approve`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ plan: pendingPlans[job.id] || 'post' }),
+    });
     if (!res.ok) alert('Could not approve the listing');
     fetchAll();
   };
@@ -213,33 +233,45 @@ export function AdminDashboardPage() {
     else alert(data.error || 'Could not generate the link');
   };
 
-  const handleCreateExternal = async (e: React.FormEvent) => {
+  // The form only opens the confirmation dialog; publishing happens after the admin confirms
+  const handleCreateExternal = (e: React.FormEvent) => {
     e.preventDefault();
-    setExternalSaving(true);
     setExternalSaved(false);
-    try {
-      const res = await authFetch('/api/admin/external-jobs', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...externalForm,
-          tags: externalForm.tags.split(',').map(t => t.trim()).filter(Boolean),
-        }),
-      });
-      const data = await res.json();
-      if (res.ok) {
-        setExternalForm(emptyExternalForm);
-        setExternalSaved(true);
-        fetchAll();
-      } else {
-        alert(data.error || 'Could not save the listing');
-      }
-    } finally {
-      setExternalSaving(false);
+    setConfirmDialog({ kind: 'create' });
+  };
+
+  const publishListing = async () => {
+    const res = await authFetch('/api/admin/jobs', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ...externalForm,
+        tags: externalForm.tags.split(',').map(t => t.trim()).filter(Boolean),
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok) {
+      setExternalForm(emptyExternalForm);
+      setExternalSaved(true);
+      fetchAll();
+    } else {
+      alert(data.error || 'Could not save the listing');
     }
   };
 
-  const setExt = (field: keyof typeof emptyExternalForm, value: string) =>
+  const handleConfirm = async () => {
+    if (!confirmDialog) return;
+    setPublishing(true);
+    try {
+      if (confirmDialog.kind === 'create') await publishListing();
+      else await approveListing(confirmDialog.job);
+    } finally {
+      setPublishing(false);
+      setConfirmDialog(null);
+    }
+  };
+
+  const setExt = (field: keyof typeof emptyExternalForm, value: string | boolean) =>
     setExternalForm(prev => ({ ...prev, [field]: value }));
 
   // ---------- tabs ----------
@@ -253,7 +285,7 @@ export function AdminDashboardPage() {
     { id: 'contacts', label: 'Messages', icon: MessageSquare, count: contacts.length },
     { id: 'talent', label: 'Talent Pool', icon: Users, count: talentPool.length },
     { id: 'tokens', label: 'Portals', icon: Link2, count: null },
-    { id: 'external', label: 'External', icon: ExternalLink, count: null },
+    { id: 'create', label: 'Add Listing', icon: Plus, count: null },
     { id: 'clicks', label: 'Clicks', icon: BarChart3, count: clickStats?.total ?? 0 },
   ];
 
@@ -299,22 +331,13 @@ export function AdminDashboardPage() {
           <div>
             <div className="flex items-center justify-between mb-4">
               <h2 className="font-heading font-bold text-xl text-shield-text-l uppercase">Job Listings</h2>
-              <div className="flex gap-2">
-                <button
-                  onClick={() => setActiveTab('external')}
-                  className="flex items-center gap-2 bg-white border-[1.5px] border-shield-border-l hover:border-shield-navy-lt text-shield-text-l text-sm font-bold px-4 py-2 rounded-xl transition-all"
-                >
-                  <ExternalLink className="h-4 w-4" />
-                  Add External
-                </button>
-                <button
-                  onClick={() => navigate('/post-job')}
-                  className="flex items-center gap-2 bg-shield-navy-lt hover:bg-shield-navy-mid text-white text-sm font-bold px-4 py-2 rounded-xl transition-all"
-                >
-                  <Plus className="h-4 w-4" />
-                  Add Job
-                </button>
-              </div>
+              <button
+                onClick={() => setActiveTab('create')}
+                className="flex items-center gap-2 bg-shield-navy-lt hover:bg-shield-navy-mid text-white text-sm font-bold px-4 py-2 rounded-xl transition-all"
+              >
+                <Plus className="h-4 w-4" />
+                Add Listing
+              </button>
             </div>
             <div className="space-y-3">
               {jobs.length === 0 && <div className="text-center py-12 text-shield-text-lm">No listings yet.</div>}
@@ -334,14 +357,12 @@ export function AdminDashboardPage() {
                     <select
                       value={job.plan || (job.featured ? 'promote' : 'post')}
                       onChange={e => handleSetPlan(job, e.target.value)}
-                      disabled={job.is_external}
-                      title={job.is_external ? 'External listings have no plan' : 'Listing plan'}
-                      className="text-xs font-semibold px-2 py-1.5 rounded-lg border border-shield-border-l bg-white text-shield-text-l outline-none cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                      title="Listing plan"
+                      className="text-xs font-semibold px-2 py-1.5 rounded-lg border border-shield-border-l bg-white text-shield-text-l outline-none cursor-pointer"
                     >
-                      <option value="post">Standard</option>
-                      <option value="promote">Promote</option>
-                      <option value="campaign">Campaign</option>
-                      <option value="partnership">Partnership</option>
+                      {Object.entries(PLAN_LABELS).map(([value, label]) => (
+                        <option key={value} value={value}>{label}</option>
+                      ))}
                     </select>
                     <button onClick={() => navigate(`/jobs/${job.id}`)} className="p-2 text-shield-text-lm hover:text-shield-navy-lt transition-colors" title="View">
                       <Eye className="h-4 w-4" />
@@ -390,8 +411,18 @@ export function AdminDashboardPage() {
                         <p className="text-xs text-shield-text-lm mt-2">Submitted {new Date(job.posted_at).toLocaleDateString()}</p>
                       </div>
                       <div className="flex items-center gap-2 flex-shrink-0">
+                        <select
+                          value={pendingPlans[job.id] || 'post'}
+                          onChange={e => setPendingPlans(prev => ({ ...prev, [job.id]: e.target.value }))}
+                          title="Plan the employer paid for"
+                          className="text-xs font-semibold px-2 py-1.5 rounded-lg border border-shield-border-l bg-white text-shield-text-l outline-none cursor-pointer"
+                        >
+                          {Object.entries(PLAN_LABELS).map(([value, label]) => (
+                            <option key={value} value={value}>{label}</option>
+                          ))}
+                        </select>
                         <button
-                          onClick={() => handleApprove(job.id)}
+                          onClick={() => setConfirmDialog({ kind: 'approve', job })}
                           className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-green-200 text-green-600 hover:bg-green-50 transition-colors"
                         >
                           <CheckCircle className="h-3 w-3" />
@@ -616,15 +647,37 @@ export function AdminDashboardPage() {
           </div>
         )}
 
-        {/* External Listing Tab */}
-        {activeTab === 'external' && (
+        {/* Add Listing Tab */}
+        {activeTab === 'create' && (
           <div>
-            <h2 className="font-heading font-bold text-xl text-shield-text-l uppercase mb-2">Add External Listing</h2>
+            <h2 className="font-heading font-bold text-xl text-shield-text-l uppercase mb-2">Add Listing</h2>
             <p className="text-shield-text-lm text-sm mb-4 max-w-3xl">
-              The apply button sends candidates to the employer's own careers page, so no CVs are collected.
-              Write the summary in your own words (2-3 sentences), do not copy the employer's text, link only to the employer's own page and use no logos.
+              The listing goes live after you confirm. For listings that lead to an employer's own page, write the summary in your own words
+              (2-3 sentences), do not copy the employer's text, link only to the employer's own page and use no logos.
             </p>
             <form onSubmit={handleCreateExternal} className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-6 space-y-4">
+              <div>
+                <label className={labelClass}>How do candidates apply?</label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setExt('isExternal', true)}
+                    className={`text-left rounded-xl border-[1.5px] px-4 py-3 transition-colors ${externalForm.isExternal ? 'border-shield-navy-lt bg-shield-navy-lt/5' : 'border-shield-border-l hover:border-shield-navy-lt'}`}
+                  >
+                    <span className="block text-sm font-bold text-shield-text-l">Employer's website</span>
+                    <span className="block text-xs text-shield-text-lm">Apply button leads to the employer. No CVs are collected.</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setExt('isExternal', false)}
+                    className={`text-left rounded-xl border-[1.5px] px-4 py-3 transition-colors ${!externalForm.isExternal ? 'border-shield-navy-lt bg-shield-navy-lt/5' : 'border-shield-border-l hover:border-shield-navy-lt'}`}
+                  >
+                    <span className="block text-sm font-bold text-shield-text-l">CV form on DefJobs</span>
+                    <span className="block text-xs text-shield-text-lm">Candidates upload a CV, the employer gets a portal link.</span>
+                  </button>
+                </div>
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className={labelClass}>Job Title</label>
@@ -667,26 +720,35 @@ export function AdminDashboardPage() {
                   </select>
                 </div>
                 <div>
-                  <label className={labelClass}>Employer's Job URL</label>
-                  <input type="url" required className={inputClass} placeholder="https://careers.company.com/job/123" value={externalForm.externalUrl} onChange={e => setExt('externalUrl', e.target.value)} />
+                  <label className={labelClass}>Plan</label>
+                  <select className={inputClass} value={externalForm.plan} onChange={e => setExt('plan', e.target.value)}>
+                    {Object.entries(PLAN_LABELS).map(([value, label]) => (
+                      <option key={value} value={value}>{label}</option>
+                    ))}
+                  </select>
                 </div>
+                {externalForm.isExternal && (
+                  <div className="md:col-span-2">
+                    <label className={labelClass}>Employer's Job URL</label>
+                    <input type="url" required className={inputClass} placeholder="https://careers.company.com/job/123" value={externalForm.externalUrl} onChange={e => setExt('externalUrl', e.target.value)} />
+                  </div>
+                )}
               </div>
               <div>
-                <label className={labelClass}>Short Summary (your own words)</label>
-                <textarea rows={4} required className={inputClass} value={externalForm.description} onChange={e => setExt('description', e.target.value)} />
+                <label className={labelClass}>{externalForm.isExternal ? 'Short Summary (your own words)' : 'Description'}</label>
+                <textarea rows={externalForm.isExternal ? 4 : 8} required className={inputClass} value={externalForm.description} onChange={e => setExt('description', e.target.value)} />
               </div>
               <div className="flex items-center gap-4">
                 <button
                   type="submit"
-                  disabled={externalSaving}
-                  className="bg-shield-navy-lt hover:bg-shield-navy-mid text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-colors disabled:opacity-50"
+                  className="bg-shield-navy-lt hover:bg-shield-navy-mid text-white font-bold px-6 py-2.5 rounded-xl text-sm transition-colors"
                 >
-                  {externalSaving ? 'Saving...' : 'Add Listing'}
+                  Review and publish
                 </button>
                 {externalSaved && (
                   <span className="text-green-700 text-sm font-semibold flex items-center gap-1.5">
                     <CheckCircle className="h-4 w-4" />
-                    Listing added
+                    Listing published
                   </span>
                 )}
               </div>
@@ -730,6 +792,69 @@ export function AdminDashboardPage() {
           </div>
         )}
       </div>
+
+      {/* Confirmation dialog */}
+      {confirmDialog && (() => {
+        const isCreate = confirmDialog.kind === 'create';
+        const info = isCreate
+          ? {
+              title: externalForm.title,
+              company: externalForm.company,
+              location: externalForm.location,
+              plan: externalForm.plan,
+              external: externalForm.isExternal,
+            }
+          : {
+              title: confirmDialog.job.title,
+              company: confirmDialog.job.company,
+              location: confirmDialog.job.location,
+              plan: pendingPlans[confirmDialog.job.id] || 'post',
+              external: false,
+            };
+        const paid = info.plan !== 'post';
+        return (
+          <div
+            className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center px-4"
+            onClick={() => !publishing && setConfirmDialog(null)}
+          >
+            <div className="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl" onClick={e => e.stopPropagation()}>
+              <h3 className="font-heading font-bold text-lg text-shield-text-l uppercase mb-1">Publish this listing?</h3>
+              <p className="text-shield-text-lm text-sm mb-4">It becomes visible on defjobs.eu immediately.</p>
+              <div className="bg-shield-bg-light border border-shield-border-l rounded-xl p-4 mb-4 text-sm space-y-1">
+                <p className="font-bold text-shield-text-l">{info.title}</p>
+                <p className="text-shield-text-lm">{info.company} · {info.location}</p>
+                <p className="text-shield-text-lm">
+                  Plan: <strong className="text-shield-text-l">{PLAN_LABELS[info.plan]}</strong>
+                  {info.plan === 'featured'
+                    ? ' (Featured label, priority placement)'
+                    : paid
+                      ? ' (Featured label, priority placement, scheduled refreshes)'
+                      : ''}
+                </p>
+                <p className="text-shield-text-lm">
+                  Applications: {info.external ? "employer's website" : 'CV form on DefJobs'}
+                </p>
+              </div>
+              <div className="flex justify-end gap-2">
+                <button
+                  onClick={() => setConfirmDialog(null)}
+                  disabled={publishing}
+                  className="text-sm font-semibold px-4 py-2 rounded-xl border border-shield-border-l text-shield-text-lm hover:text-shield-text-l transition-colors disabled:opacity-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleConfirm}
+                  disabled={publishing}
+                  className="text-sm font-bold px-5 py-2 rounded-xl bg-shield-navy-lt hover:bg-shield-navy-mid text-white transition-colors disabled:opacity-50"
+                >
+                  {publishing ? 'Publishing...' : 'Publish'}
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }

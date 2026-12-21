@@ -13,5 +13,5 @@ export interface Job {
   language?: string;
   is_external?: boolean;
   deleted_at?: string | null;
-  plan?: 'post' | 'promote' | 'campaign' | 'partnership';
+  plan?: 'post' | 'featured' | 'promote' | 'campaign' | 'partnership';
 }

@@ -110,8 +110,9 @@ function rateLimit(max: number, windowMs: number) {
 
 const publicWriteLimit = rateLimit(20, 15 * 60 * 1000);
 
-// Listing plans (see the pricing page). 'post' is the standard listing.
-const PLANS = ['post', 'promote', 'campaign', 'partnership'] as const;
+// Listing plans (see the pricing page). 'post' is the standard listing; 'featured' is a label plus priority placement
+// without scheduled refreshes (used for own and external listings).
+const PLANS = ['post', 'featured', 'promote', 'campaign', 'partnership'] as const;
 type Plan = (typeof PLANS)[number];
 const isPlan = (v: unknown): v is Plan => typeof v === 'string' && (PLANS as readonly string[]).includes(v);
 
@@ -763,9 +764,23 @@ async function startServer() {
 
   app.post("/api/admin/jobs/:id/approve", requireAdmin, async (req, res) => {
     try {
+      const plan = req.body?.plan;
+      if (plan !== undefined && !isPlan(plan)) return res.status(400).json({ error: "Invalid plan" });
+
+      const update: Record<string, unknown> = { is_approved: true };
+      if (plan !== undefined) {
+        const paid = plan !== 'post';
+        Object.assign(update, {
+          plan,
+          featured: paid,
+          plan_started_at: paid ? new Date().toISOString() : null,
+          refreshed_at: null,
+        });
+      }
+
       const { error } = await supabaseAdmin
         .from("jobs")
-        .update({ is_approved: true })
+        .update(update)
         .eq("id", req.params.id);
       if (error) return res.status(500).json({ error: "Failed to approve listing" });
       res.json({ success: true });
@@ -903,20 +918,28 @@ async function startServer() {
     }
   });
 
-  // External listings: apply button leads to the employer's own site
-  app.post("/api/admin/external-jobs", requireAdmin, async (req, res) => {
+  // Admin creates a listing that goes live immediately.
+  // isExternal = apply button leads to the employer's own site (no CVs collected); otherwise candidates apply with a CV on DefJobs.
+  app.post("/api/admin/jobs", requireAdmin, async (req, res) => {
     try {
       const { title, company, location, type, salary, description, tags, language, externalUrl } = req.body;
+      const isExternal = Boolean(req.body.isExternal);
+      const plan = req.body.plan === undefined ? 'post' : req.body.plan;
+      if (!isPlan(plan)) return res.status(400).json({ error: 'Invalid plan' });
 
-      const url = parseHttpUrl(externalUrl);
-      if (!url) return res.status(400).json({ error: 'A valid http(s) URL is required' });
-      if (!clip(title, 200) || !clip(company, 200) || !clip(location, 200)) {
-        return res.status(400).json({ error: 'Title, company and location are required' });
+      let url: URL | null = null;
+      if (isExternal) {
+        url = parseHttpUrl(externalUrl);
+        if (!url) return res.status(400).json({ error: 'A valid http(s) URL is required' });
+      }
+      if (!clip(title, 200) || !clip(company, 200) || !clip(location, 200) || !clip(description, 8000)) {
+        return res.status(400).json({ error: 'Title, company, location and description are required' });
       }
 
       const cleanTags = Array.isArray(tags)
         ? tags.map((t: unknown) => clip(t, 40)).filter(Boolean).slice(0, 12)
         : [];
+      const paid = plan !== 'post';
 
       const { data, error } = await supabaseAdmin
         .from("jobs")
@@ -926,19 +949,21 @@ async function startServer() {
           location: clip(location, 200),
           type: clip(type, 50) || 'Full-time',
           salary: clip(salary, 100),
-          description: clip(description, 5000),
+          description: clip(description, 8000),
           tags: JSON.stringify(cleanTags),
-          featured: false,
           language: clip(language, 5) || 'en',
-          is_external: true,
+          is_external: isExternal,
           is_approved: true,
-          external_url: url.toString(),
+          external_url: url ? url.toString() : null,
+          plan,
+          featured: paid,
+          plan_started_at: paid ? new Date().toISOString() : null,
         }])
         .select("id")
         .single();
 
       if (error) {
-        console.error("Supabase error (create external job):", error);
+        console.error("Supabase error (admin create job):", error);
         return res.status(500).json({ error: "Failed to create listing" });
       }
 
@@ -1050,12 +1075,12 @@ async function startServer() {
     }
   });
 
-  // Sets the listing plan. 'featured' (older admin button) still works: true = promote, false = post.
+  // Sets the listing plan. The older boolean 'featured' still works: true = featured, false = post.
   app.patch("/api/jobs/:id", requireAdmin, async (req, res) => {
     try {
       let plan: unknown = req.body.plan;
       if (plan === undefined && req.body.featured !== undefined) {
-        plan = req.body.featured ? 'promote' : 'post';
+        plan = req.body.featured ? 'featured' : 'post';
       }
       if (!isPlan(plan)) return res.status(400).json({ error: "Invalid plan" });
 
