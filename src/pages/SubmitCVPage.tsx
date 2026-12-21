@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
-import { Upload, MapPin, Briefcase, User, Mail, FileText } from 'lucide-react';
-import { useTranslation } from '@/lib/i18n';
+import { Upload, MapPin, Briefcase, User, Mail, FileText, CheckCircle } from 'lucide-react';
 
 export function SubmitCVPage() {
-  const { t } = useTranslation();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -45,13 +43,14 @@ export function SubmitCVPage() {
       });
 
       if (response.ok) {
+        window.scrollTo(0, 0);
         setSubmitted(true);
       } else {
         alert('Failed to submit. Please try again.');
       }
     } catch (error) {
       console.error('Error submitting CV:', error);
-      alert('Error submitting CV. Please try again.');
+      alert('Error submitting CV. Please make sure the file is a PDF up to 5 MB and try again.');
     } finally {
       setSubmitting(false);
       setUploading(false);
@@ -72,16 +71,20 @@ export function SubmitCVPage() {
       <div className="max-w-2xl mx-auto px-4 py-16">
         {submitted ? (
           <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-12 text-center shadow-[0_8px_36px_rgba(0,0,0,0.08)]">
-            <div className="text-5xl mb-4">✅</div>
-            <h2 className="font-heading font-bold text-2xl text-shield-text-l uppercase tracking-wide mb-3">CV Submitted!</h2>
+            <div className="flex justify-center mb-6">
+              <div className="h-20 w-20 bg-green-50 rounded-full flex items-center justify-center">
+                <CheckCircle className="h-10 w-10 text-green-500" />
+              </div>
+            </div>
+            <h2 className="font-heading font-bold text-2xl text-shield-text-l uppercase tracking-wide mb-3">CV Submitted</h2>
             <p className="text-shield-text-lm leading-relaxed">
-              Thank you! We've added your CV to our talent pool. We'll be in touch when a suitable opportunity comes up.
+              Thank you. We've added your CV to our talent pool and will be in touch when a suitable opportunity comes up.
             </p>
           </div>
         ) : (
           <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl shadow-[0_8px_36px_rgba(0,0,0,0.13)] overflow-hidden">
             <form onSubmit={handleSubmit} className="p-8 space-y-6">
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <label className="block text-xs font-bold text-shield-text-lm mb-2 uppercase tracking-wider">Full Name</label>
@@ -90,6 +93,7 @@ export function SubmitCVPage() {
                     <input
                       type="text"
                       required
+                      maxLength={200}
                       className="w-full bg-shield-bg-light border-[1.5px] border-shield-border-l rounded-xl pl-10 pr-4 py-3 text-shield-text-l text-sm focus:border-shield-navy-lt outline-none transition-colors"
                       placeholder="John Smith"
                       value={formData.name}
@@ -160,7 +164,7 @@ export function SubmitCVPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-shield-text-lm mb-2 uppercase tracking-wider">Upload CV (PDF)</label>
+                <label className="block text-xs font-bold text-shield-text-lm mb-2 uppercase tracking-wider">Upload CV (PDF, max 5 MB)</label>
                 <label className="flex items-center justify-center gap-2 w-full bg-shield-bg-light border-[1.5px] border-dashed border-shield-border-l rounded-xl px-4 py-5 cursor-pointer hover:border-shield-navy-lt transition-colors">
                   <Upload className="h-4 w-4 text-shield-text-lm" />
                   <span className="text-sm text-shield-text-lm">
@@ -182,6 +186,7 @@ export function SubmitCVPage() {
                   <FileText className="absolute left-3 top-3.5 h-4 w-4 text-shield-text-lm opacity-60" />
                   <textarea
                     rows={4}
+                    maxLength={5000}
                     className="w-full bg-shield-bg-light border-[1.5px] border-shield-border-l rounded-xl pl-10 pr-4 py-3 text-shield-text-l text-sm focus:border-shield-navy-lt outline-none transition-colors"
                     placeholder="Tell us a bit about your experience and what you're looking for..."
                     value={formData.message}

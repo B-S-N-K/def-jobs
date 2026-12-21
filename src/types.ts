@@ -11,5 +11,7 @@ export interface Job {
   posted_at: string;
   featured: boolean;
   language?: string;
+  is_external?: boolean;
   deleted_at?: string | null;
+  plan?: 'post' | 'promote' | 'campaign' | 'partnership';
 }

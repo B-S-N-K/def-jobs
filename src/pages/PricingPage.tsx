@@ -197,7 +197,6 @@ export function PricingPage() {
       {/* Header */}
       <div className="bg-shield-black py-16 px-4 text-center">
         <div className="inline-flex items-center gap-2 bg-shield-navy-lt/20 border border-shield-navy-lt/40 text-shield-accent text-xs font-semibold px-4 py-1.5 rounded-full mb-6 uppercase tracking-widest">
-          <span className="w-1.5 h-1.5 rounded-full bg-shield-accent animate-pulse"></span>
           {t('new_pricing_badge')}
         </div>
         <h1 className="font-heading text-4xl sm:text-5xl font-extrabold text-shield-off-white uppercase tracking-tight mb-4">
@@ -207,7 +206,6 @@ export function PricingPage() {
           {t('new_pricing_sub')}
         </p>
         <div className="inline-flex items-center gap-2 bg-red-500/20 border border-red-500/40 text-red-300 text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest">
-          <span className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse"></span>
           {t('new_pricing_launch')}
         </div>
       </div>
@@ -376,7 +374,6 @@ export function PricingPage() {
 {/* Final CTA */}
 <div className="bg-shield-black rounded-2xl p-8 md:p-12 text-center">
           <div className="inline-flex items-center gap-2 bg-shield-navy-lt/20 border border-shield-navy-lt/40 text-shield-accent text-xs font-semibold px-4 py-1.5 rounded-full mb-6 uppercase tracking-widest">
-            <span className="w-1.5 h-1.5 rounded-full bg-shield-accent animate-pulse"></span>
             {t('pricing_extra_mile')}
           </div>
           <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-shield-off-white uppercase tracking-tight mb-4">

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, MessageSquare, Building2 } from 'lucide-react';
+import { Mail, MessageSquare, Building2, CheckCircle } from 'lucide-react';
 
 export function ContactPage() {
   const [name, setName] = useState('');
@@ -13,14 +13,19 @@ export function ContactPage() {
     if (!name || !email || !message || !consent) return;
     setSubmitting(true);
     try {
-      await fetch('/api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, message }),
       });
-      setSubmitted(true);
+      if (res.ok) {
+        setSubmitted(true);
+      } else {
+        alert('Failed to send your message. Please try again or email us at hello@defjobs.eu.');
+      }
     } catch (err) {
       console.error('Failed to send message', err);
+      alert('Failed to send your message. Please try again or email us at hello@defjobs.eu.');
     }
     setSubmitting(false);
   };
@@ -84,8 +89,12 @@ export function ContactPage() {
           <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-8">
             {submitted ? (
               <div className="text-center py-12">
-                <div className="text-4xl mb-4">✅</div>
-                <h3 className="font-heading font-bold text-xl text-shield-text-l mb-2">Message Sent!</h3>
+                <div className="flex justify-center mb-4">
+                  <div className="h-16 w-16 bg-green-50 rounded-full flex items-center justify-center">
+                    <CheckCircle className="h-8 w-8 text-green-500" />
+                  </div>
+                </div>
+                <h3 className="font-heading font-bold text-xl text-shield-text-l mb-2">Message Sent</h3>
                 <p className="text-shield-text-lm text-sm">We'll get back to you as soon as possible.</p>
               </div>
             ) : (
@@ -96,6 +105,7 @@ export function ContactPage() {
                     <label className="block text-xs font-semibold text-shield-text-lm uppercase tracking-wider mb-1.5">Your Name</label>
                     <input
                       type="text"
+                      maxLength={200}
                       className="w-full border-[1.5px] border-shield-border-l rounded-xl px-4 py-3 text-sm outline-none focus:border-shield-navy-lt transition-colors"
                       value={name}
                       onChange={e => setName(e.target.value)}
@@ -115,6 +125,7 @@ export function ContactPage() {
                   <div>
                     <label className="block text-xs font-semibold text-shield-text-lm uppercase tracking-wider mb-1.5">Message</label>
                     <textarea
+                      maxLength={5000}
                       className="w-full border-[1.5px] border-shield-border-l rounded-xl px-4 py-3 text-sm outline-none focus:border-shield-navy-lt transition-colors resize-none"
                       rows={5}
                       value={message}

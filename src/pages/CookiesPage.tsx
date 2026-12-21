@@ -10,7 +10,7 @@ export function CookiesPage() {
           Cookie Policy
         </h1>
         <p className="text-shield-silver text-base max-w-xl mx-auto">
-          Last updated: March 2026
+          Last updated: December 2026
         </p>
       </div>
 
@@ -62,7 +62,7 @@ export function CookiesPage() {
                   </tr>
                   <tr>
                     <td className="p-3 font-mono text-xs">sb-*-auth-token</td>
-                    <td className="p-3 text-shield-text-lm text-xs">Authentication session (employer login only)</td>
+                    <td className="p-3 text-shield-text-lm text-xs">Authentication session (platform administrator login only, not set for visitors)</td>
                     <td className="p-3 text-shield-text-lm text-xs">Session / 1 hour</td>
                     <td className="p-3 text-shield-text-lm text-xs">Supabase (1st party)</td>
                   </tr>

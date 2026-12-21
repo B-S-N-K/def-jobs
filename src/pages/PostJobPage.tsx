@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Briefcase, Building2, MapPin, DollarSign, FileText, Rocket } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Briefcase, Building2, MapPin, Banknote, FileText, Rocket, CheckCircle } from 'lucide-react';
 import { useTranslation } from '@/lib/i18n';
 
 export function PostJobPage() {
-  const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     title: '',
     company: '',
@@ -15,9 +15,20 @@ export function PostJobPage() {
     salary: '',
     description: '',
     tags: '',
-    featured: false,
     language: 'en'
   });
+
+  const done = lang === 'cs'
+    ? {
+        title: 'Inzerát odeslán ke schválení',
+        text: 'Děkujeme. Každý inzerát před zveřejněním zkontrolujeme. V případě otázek nás kontaktujte na',
+        back: 'Zpět na úvodní stránku',
+      }
+    : {
+        title: 'Listing submitted for review',
+        text: 'Thank you. We review every listing before it goes live. If you have any questions, contact us at',
+        back: 'Back to home',
+      };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,13 +40,13 @@ export function PostJobPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...formData,
-          tags: formData.tags.split(',').map(t => t.trim()).filter(Boolean),
-          language: formData.language
+          tags: formData.tags.split(',').map(tag => tag.trim()).filter(Boolean),
         })
       });
 
       if (response.ok) {
-        navigate('/');
+        window.scrollTo(0, 0);
+        setSubmitted(true);
       } else {
         alert(t('post_error'));
       }
@@ -46,6 +57,34 @@ export function PostJobPage() {
       setLoading(false);
     }
   };
+
+  if (submitted) {
+    return (
+      <div className="min-h-screen bg-shield-bg-light flex items-center justify-center px-4">
+        <div className="max-w-md w-full bg-white border-[1.5px] border-shield-border-l rounded-2xl p-10 text-center shadow-[0_8px_36px_rgba(0,0,0,0.1)]">
+          <div className="flex justify-center mb-6">
+            <div className="h-20 w-20 bg-green-50 rounded-full flex items-center justify-center">
+              <CheckCircle className="h-10 w-10 text-green-500" />
+            </div>
+          </div>
+          <h1 className="font-heading text-2xl font-extrabold text-shield-text-l uppercase tracking-tight mb-3">
+            {done.title}
+          </h1>
+          <p className="text-shield-text-lm text-sm leading-relaxed mb-8">
+            {done.text}{' '}
+            <a href="mailto:hello@defjobs.eu" className="text-shield-navy-lt hover:underline">hello@defjobs.eu</a>.
+          </p>
+          <Link
+            to="/"
+            onClick={() => window.scrollTo(0, 0)}
+            className="block w-full bg-shield-black hover:bg-shield-navy-lt text-white font-heading font-bold py-3.5 rounded-xl transition-all hover:-translate-y-[1px] uppercase tracking-widest text-sm"
+          >
+            {done.back}
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-shield-bg-light py-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
@@ -60,7 +99,7 @@ export function PostJobPage() {
 
         <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl shadow-[0_8px_36px_rgba(0,0,0,0.13)] overflow-hidden">
           <form onSubmit={handleSubmit} className="p-8 space-y-8">
-            
+
             {/* Job Details Section */}
             <div>
               <h3 className="text-lg font-bold text-shield-text-l mb-6 flex items-center gap-2 font-heading border-b border-shield-border-l pb-2 uppercase">
@@ -73,6 +112,7 @@ export function PostJobPage() {
                   <input
                     type="text"
                     required
+                    maxLength={200}
                     className="w-full bg-shield-bg-light border-[1.5px] border-shield-border-l rounded-xl px-4 py-3 text-shield-text-l focus:border-shield-navy-lt outline-none transition-colors text-sm"
                     placeholder={t('post_title_placeholder')}
                     value={formData.title}
@@ -97,9 +137,10 @@ export function PostJobPage() {
                   <div>
                     <label className="block text-xs font-bold text-shield-text-lm mb-2 uppercase tracking-wider">{t('post_salary')}</label>
                     <div className="relative">
-                      <DollarSign className="absolute left-3 top-3.5 h-4 w-4 text-shield-text-lm opacity-60" />
+                      <Banknote className="absolute left-3 top-3.5 h-4 w-4 text-shield-text-lm opacity-60" />
                       <input
                         type="text"
+                        maxLength={100}
                         className="w-full bg-shield-bg-light border-[1.5px] border-shield-border-l rounded-xl pl-10 pr-4 py-3 text-shield-text-l focus:border-shield-navy-lt outline-none transition-colors text-sm"
                         placeholder={t('post_salary_placeholder')}
                         value={formData.salary}
@@ -133,7 +174,7 @@ export function PostJobPage() {
                     <option value="it">Italiano</option>
                     <option value="sv">Svenska</option>
                   </select>
-                  </div>
+                </div>
               </div>
             </div>
 
@@ -148,6 +189,7 @@ export function PostJobPage() {
                   <input
                     type="text"
                     required
+                    maxLength={200}
                     className="w-full bg-shield-bg-light border-[1.5px] border-shield-border-l rounded-xl px-4 py-3 text-shield-text-l focus:border-shield-navy-lt outline-none transition-colors text-sm"
                     placeholder={t('post_company_placeholder')}
                     value={formData.company}
@@ -161,6 +203,7 @@ export function PostJobPage() {
                     <input
                       type="text"
                       required
+                      maxLength={200}
                       className="w-full bg-shield-bg-light border-[1.5px] border-shield-border-l rounded-xl pl-10 pr-4 py-3 text-shield-text-l focus:border-shield-navy-lt outline-none transition-colors text-sm"
                       placeholder={t('post_location_placeholder')}
                       value={formData.location}
@@ -179,6 +222,7 @@ export function PostJobPage() {
               <textarea
                 rows={6}
                 required
+                maxLength={8000}
                 className="w-full bg-shield-bg-light border-[1.5px] border-shield-border-l rounded-xl px-4 py-3 text-shield-text-l focus:border-shield-navy-lt outline-none transition-colors text-sm"
                 placeholder={t('post_desc_placeholder')}
                 value={formData.description}
@@ -192,9 +236,9 @@ export function PostJobPage() {
               <div className="relative z-10">
                 <p className="text-shield-text-l font-bold font-heading uppercase text-sm mb-1">{t('post_promo_title')}</p>
                 <p className="text-sm text-shield-text-lm mb-3">{t('post_promo_desc')}</p>
-                <a href="/pricing" className="inline-flex items-center gap-1.5 text-shield-navy-lt text-sm font-semibold hover:underline">
+                <Link to="/pricing" onClick={() => window.scrollTo(0, 0)} className="inline-flex items-center gap-1.5 text-shield-navy-lt text-sm font-semibold hover:underline">
                   {t('post_promo_link')}
-                </a>
+                </Link>
               </div>
             </div>
 

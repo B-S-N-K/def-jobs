@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Shield, Briefcase, MapPin, Download, Clock, Users, Eye } from 'lucide-react';
+import { Briefcase, MapPin, Download, Clock, Users, Lock, Inbox } from 'lucide-react';
+import { Logo } from '@/components/Logo';
 
 interface Application {
   id: number;
@@ -51,10 +52,18 @@ export function EmployerPortalPage() {
       });
   }, [token]);
 
-  const handleDownloadCV = async (fileName: string, applicantName: string) => {
-    const res = await fetch(`/api/employer/${token}/cv/${fileName}`);
-    const { url } = await res.json();
-    window.open(url, '_blank');
+  const handleDownloadCV = async (fileName: string) => {
+    try {
+      const res = await fetch(`/api/employer/${token}/cv/${encodeURIComponent(fileName)}`);
+      const json = await res.json();
+      if (json.url) {
+        window.open(json.url, '_blank');
+      } else {
+        alert('Could not open the CV. Please try again or contact hello@defjobs.eu.');
+      }
+    } catch {
+      alert('Could not open the CV. Please try again or contact hello@defjobs.eu.');
+    }
   };
 
   if (loading) return (
@@ -66,7 +75,11 @@ export function EmployerPortalPage() {
   if (error) return (
     <div className="min-h-screen bg-shield-bg-light flex items-center justify-center px-4">
       <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-8 max-w-md w-full text-center">
-        <div className="text-4xl mb-4">🔒</div>
+        <div className="flex justify-center mb-4">
+          <div className="h-14 w-14 bg-shield-bg-light border border-shield-border-l rounded-full flex items-center justify-center">
+            <Lock className="h-6 w-6 text-shield-text-lm" />
+          </div>
+        </div>
         <h2 className="font-heading font-bold text-xl text-shield-text-l uppercase mb-2">Access Denied</h2>
         <p className="text-shield-text-lm text-sm">{error}</p>
         <p className="text-shield-text-lm text-xs mt-4">If you believe this is an error, contact us at <a href="mailto:hello@defjobs.eu" className="text-shield-navy-lt hover:underline">hello@defjobs.eu</a></p>
@@ -81,9 +94,7 @@ export function EmployerPortalPage() {
       {/* Header */}
       <div className="bg-shield-black border-b border-shield-gray-line px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="h-8 w-8 bg-shield-navy-lt rounded-md flex items-center justify-center">
-            <Shield className="h-4 w-4 text-white" />
-          </div>
+          <Logo variant="dark" type="icon" height={32} />
           <span className="font-heading font-bold text-shield-off-white tracking-widest uppercase">DefJobs</span>
           <span className="text-shield-silver text-sm">- Employer Portal</span>
         </div>
@@ -130,13 +141,17 @@ export function EmployerPortalPage() {
 
         {data.applications.length === 0 ? (
           <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-12 text-center">
-            <div className="text-4xl mb-4">📭</div>
+            <div className="flex justify-center mb-4">
+              <div className="h-14 w-14 bg-shield-bg-light border border-shield-border-l rounded-full flex items-center justify-center">
+                <Inbox className="h-6 w-6 text-shield-text-lm" />
+              </div>
+            </div>
             <h3 className="font-bold text-shield-text-l mb-2">No applications yet</h3>
             <p className="text-shield-text-lm text-sm">Check back soon - your listing is live and being promoted.</p>
           </div>
         ) : (
           <div className="space-y-4">
-            {data.applications.map((app, i) => (
+            {data.applications.map(app => (
               <div key={app.id} className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-6">
                 <div className="flex items-start justify-between gap-4 mb-3">
                   <div>
@@ -147,7 +162,7 @@ export function EmployerPortalPage() {
                     <span className="text-xs text-shield-text-lm">{new Date(app.created_at).toLocaleDateString()}</span>
                     {app.cv_url && (
                       <button
-                        onClick={() => handleDownloadCV(app.cv_url, app.name)}
+                        onClick={() => handleDownloadCV(app.cv_url)}
                         className="flex items-center gap-1.5 bg-shield-navy-lt hover:bg-shield-navy-mid text-white text-xs font-bold px-3 py-2 rounded-lg transition-colors"
                       >
                         <Download className="h-3 w-3" />

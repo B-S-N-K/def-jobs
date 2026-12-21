@@ -1,10 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, MapPin, Briefcase, Building2, Bell, X } from 'lucide-react';
+import { Search, MapPin, Briefcase, Building2, Bell, X, FileText, Star } from 'lucide-react';
 import { JobCard } from '@/components/JobCard';
 import { Radar } from '@/components/Radar';
 import { Job } from '@/types';
 import { useTranslation } from '@/lib/i18n';
+
+// Ranking used for default ordering: Campaign/Partnership on top, then Promote, then standard listings
+const planRank = (job: Job) => {
+  if (job.plan === 'campaign' || job.plan === 'partnership') return 2;
+  if (job.plan === 'promote' || job.featured) return 1;
+  return 0;
+};
 
 export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
   const [jobs, setJobs] = useState<Job[]>([]);
@@ -17,19 +24,48 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
   const [appliedLocation, setAppliedLocation] = useState('');
   const [appliedJobType, setAppliedJobType] = useState('');
   const [appliedJobFunction, setAppliedJobFunction] = useState('');
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const [sortBy, setSortBy] = useState('newest');
   const [showAlertModal, setShowAlertModal] = useState(false);
   const [alertEmail, setAlertEmail] = useState('');
   const [alertSubmitting, setAlertSubmitting] = useState(false);
   const [alertSuccess, setAlertSuccess] = useState(false);
   const [alertConsent, setAlertConsent] = useState(false);
+  const [alertError, setAlertError] = useState(false);
+
+  const cvBanner = lang === 'cs'
+    ? {
+        title: 'Nenašli jste pozici pro sebe?',
+        text: 'Pošlete nám životopis do naší databáze talentů a ozveme se, jakmile se objeví vhodná příležitost v obraně a letectví.',
+        btn: 'Odeslat CV',
+      }
+    : {
+        title: "Don't see the right role?",
+        text: "Submit your CV to our talent pool and we'll match you with relevant defense and aerospace opportunities as they come up.",
+        btn: 'Submit CV',
+      };
+
+  const alertErrorText = lang === 'cs'
+    ? 'Upozornění se nepodařilo vytvořit. Zkontrolujte e-mail a zkuste to prosím znovu.'
+    : 'Could not create the alert. Please check your email address and try again.';
+
+  const alertSub = lang === 'cs'
+    ? 'Dostávejte e-maily s novými pozicemi odpovídajícími vašemu hledání.'
+    : 'Get emails about new positions matching your search.';
+
+  const featuredHeading = lang === 'cs' ? 'Doporučené pozice' : 'Featured positions';
+
+  const closeAlertModal = () => {
+    setShowAlertModal(false);
+    setAlertError(false);
+  };
 
   const handleAlertSubmit = async () => {
     if (!alertEmail || !alertConsent) return;
     setAlertSubmitting(true);
+    setAlertError(false);
     try {
-      await fetch('/api/alerts', {
+      const res = await fetch('/api/alerts', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -40,6 +76,7 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
           jobType: appliedJobType,
         }),
       });
+      if (!res.ok) throw new Error('Request failed');
       setAlertSuccess(true);
       setTimeout(() => {
         setShowAlertModal(false);
@@ -49,18 +86,20 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
       }, 2000);
     } catch (err) {
       console.error('Failed to create alert', err);
+      setAlertError(true);
     }
     setAlertSubmitting(false);
   };
+
   const filteredJobs = jobs.filter(job => {
-    const matchesKeyword = appliedKeyword === '' || 
-      job.title.toLowerCase().includes(appliedKeyword.toLowerCase()) || 
+    const matchesKeyword = appliedKeyword === '' ||
+      job.title.toLowerCase().includes(appliedKeyword.toLowerCase()) ||
       job.company.toLowerCase().includes(appliedKeyword.toLowerCase());
-    const matchesLocation = appliedLocation === '' || 
+    const matchesLocation = appliedLocation === '' ||
       job.location.toLowerCase().includes(appliedLocation.toLowerCase());
-    const matchesType = appliedJobType === '' || 
+    const matchesType = appliedJobType === '' ||
       job.type.toLowerCase() === appliedJobType.toLowerCase();
-    const matchesFunction = appliedJobFunction === '' || 
+    const matchesFunction = appliedJobFunction === '' ||
       job.tags.some(tag => tag.toLowerCase().includes(appliedJobFunction.toLowerCase()));
     return matchesKeyword && matchesLocation && matchesType && matchesFunction;
   }).sort((a, b) => {
@@ -68,8 +107,21 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
       const getSalary = (s: string) => parseInt(s.replace(/[^0-9]/g, '')) || 0;
       return getSalary(b.salary) - getSalary(a.salary);
     }
+    const rankDiff = planRank(b) - planRank(a);
+    if (rankDiff !== 0) return rankDiff;
     return new Date(b.posted_at).getTime() - new Date(a.posted_at).getTime();
   });
+
+  // "Featured positions" block on the home page (Campaign and Partnership plans), only without active filters
+  const noFilters = !appliedKeyword && !appliedLocation && !appliedJobType && !appliedJobFunction;
+  const homeFeatured = jobs
+    .filter(job => job.plan === 'campaign' || job.plan === 'partnership')
+    .sort((a, b) => new Date(b.posted_at).getTime() - new Date(a.posted_at).getTime())
+    .slice(0, 3);
+  const showHomeFeatured = noFilters && homeFeatured.length > 0;
+  const listJobs = showHomeFeatured
+    ? filteredJobs.filter(job => !homeFeatured.some(f => f.id === job.id))
+    : filteredJobs;
 
   useEffect(() => {
     if (scrollToJobs) {
@@ -78,12 +130,12 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
       }, 100);
     }
   }, [scrollToJobs]);
-  
+
   useEffect(() => {
     fetch('/api/jobs')
       .then(res => res.json())
       .then(data => {
-        setJobs(data);
+        setJobs(Array.isArray(data) ? data : []);
         setLoading(false);
         if (scrollToJobs) {
           setTimeout(() => {
@@ -101,31 +153,28 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
     <div className="min-h-screen bg-shield-bg-light">
       {/* Hero Section */}
       <div className="relative bg-shield-black pt-20 pb-0 overflow-hidden min-h-[580px] flex flex-col justify-center text-center">
-        {/* Radar Animation */}
         <Radar />
-        
-        {/* Faint crosshair grid behind radar */}
+
         <div className="absolute inset-0 opacity-20 pointer-events-none z-0" style={{
           backgroundImage: 'linear-gradient(var(--color-shield-gray-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-shield-gray-line) 1px, transparent 1px)',
           backgroundSize: '52px 52px',
           maskImage: 'radial-gradient(ellipse 90% 75% at 50% 45%, black, transparent)'
         }}></div>
-        
+
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="inline-flex items-center bg-shield-navy-lt/10 border border-shield-navy-lt/40 text-shield-accent text-xs font-semibold px-4 py-1.5 rounded-full mb-6 uppercase tracking-widest">
+          <div className="inline-flex items-center bg-shield-navy-lt/10 border border-shield-navy-lt/40 text-shield-accent text-xs font-semibold px-4 py-1.5 rounded-full mb-6 uppercase tracking-widest">
             {t('hero_badge')}
           </div>
-          
-          <h1 
+
+          <h1
             className="font-heading text-5xl sm:text-6xl lg:text-[5rem] font-extrabold text-shield-off-white leading-none tracking-tight mb-5 uppercase"
             dangerouslySetInnerHTML={{ __html: t('hero_h1') }}
           />
-          
+
           <p className="max-w-xl mx-auto text-base text-shield-silver mb-10 leading-relaxed">
             {t('hero_sub')}
           </p>
 
-          {/* Category Pills */}
           <div className="flex flex-wrap justify-center gap-2 pb-16">
             {[
               { label: t('cat_engineering'), value: 'Engineering' },
@@ -141,7 +190,6 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
           </div>
         </div>
 
-        {/* Fade to white wave */}
         <div className="absolute bottom-0 left-0 w-full h-[140px] pointer-events-none z-20" style={{
           background: 'linear-gradient(to bottom, rgba(17,17,17,0) 0%, rgba(17,17,17,0.6) 45%, rgba(17,17,17,1) 78%, #ffffff 100%)'
         }}></div>
@@ -172,13 +220,13 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
         <h2 className="text-center font-heading font-bold text-3xl sm:text-4xl text-shield-text-l mb-8 uppercase tracking-wide">
           {t('search_heading')}
         </h2>
-        
+
         <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-5 shadow-[0_8px_36px_rgba(0,0,0,0.13)]">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
             <div className="flex items-center gap-2 bg-shield-bg-light border-[1.5px] border-shield-border-l rounded-xl px-4 py-2.5 focus-within:border-shield-navy-lt transition-colors">
               <Search className="h-4 w-4 text-shield-text-lm opacity-60" />
-              <input 
-                type="text" 
+              <input
+                type="text"
                 placeholder={t('search_kw_placeholder')}
                 className="bg-transparent border-none outline-none w-full text-sm text-shield-text-l placeholder:text-shield-text-lm"
                 value={keyword}
@@ -225,8 +273,7 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
               </select>
             </div>
           </div>
-           {/* Active filter chips */}
-           {(appliedKeyword || appliedLocation || appliedJobType || appliedJobFunction) && (
+          {(appliedKeyword || appliedLocation || appliedJobType || appliedJobFunction) && (
             <div className="flex flex-wrap gap-2 mb-3">
               {appliedKeyword && (
                 <span className="inline-flex items-center gap-1.5 bg-shield-navy-lt/10 text-shield-navy-lt text-xs font-medium px-3 py-1.5 rounded-lg border border-shield-navy-lt/30">
@@ -255,13 +302,13 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
             </div>
           )}
           <button
-          onClick={() => {
-            setAppliedKeyword(keyword);
-            setAppliedLocation(location);
-            setAppliedJobType(jobType);
-            setAppliedJobFunction(jobFunction);
-          }}
-          className="w-full bg-shield-black hover:bg-shield-navy-lt text-white rounded-xl font-heading font-bold text-base py-3.5 uppercase tracking-widest transition-all hover:-translate-y-[1px]">
+            onClick={() => {
+              setAppliedKeyword(keyword);
+              setAppliedLocation(location);
+              setAppliedJobType(jobType);
+              setAppliedJobFunction(jobFunction);
+            }}
+            className="w-full bg-shield-black hover:bg-shield-navy-lt text-white rounded-xl font-heading font-bold text-base py-3.5 uppercase tracking-widest transition-all hover:-translate-y-[1px]">
             {t('search_btn')}
           </button>
         </div>
@@ -271,10 +318,10 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
       <div className="max-w-4xl mx-auto px-4 pb-24">
         <div className="flex items-center justify-between mb-5 pb-4 border-b-[1.5px] border-shield-border-l">
           <p className="font-semibold text-sm text-shield-text-l">
-            <strong className="font-heading text-lg text-shield-navy-lt tracking-wide mr-1">{filteredJobs.length}</strong> 
+            <strong className="font-heading text-lg text-shield-navy-lt tracking-wide mr-1">{filteredJobs.length}</strong>
             {t('open_positions')}
           </p>
-          <select 
+          <select
             className="bg-white border-[1.5px] border-shield-border-l rounded-lg px-3 py-1.5 text-sm text-shield-text-l outline-none cursor-pointer"
             value={sortBy}
             onChange={e => setSortBy(e.target.value)}
@@ -287,18 +334,34 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
         {/* Hire Banner */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between bg-white border-[1.5px] border-shield-border-l border-l-4 border-l-shield-navy-lt rounded-xl p-4 mb-6 gap-4">
           <p className="text-sm text-shield-text-lm">{t('banner_text')}</p>
-          <Link to="/pricing" className="bg-shield-black hover:bg-shield-navy-lt text-white text-sm font-semibold px-5 py-2 rounded-lg whitespace-nowrap transition-colors">
+          <Link to="/pricing" onClick={() => window.scrollTo(0, 0)} className="bg-shield-black hover:bg-shield-navy-lt text-white text-sm font-semibold px-5 py-2 rounded-lg whitespace-nowrap transition-colors">
             {t('banner_btn')}
           </Link>
         </div>
 
+        {/* Featured positions (Campaign and Partnership plans) */}
+        {!loading && showHomeFeatured && (
+          <div className="mb-6">
+            <h3 className="flex items-center gap-2 font-heading font-bold text-sm text-shield-text-l uppercase tracking-wide mb-3">
+              <Star className="h-4 w-4 text-shield-navy-lt" />
+              {featuredHeading}
+            </h3>
+            <div className="space-y-3">
+              {homeFeatured.map(job => (
+                <JobCard key={job.id} job={job} />
+              ))}
+            </div>
+          </div>
+        )}
+
         <div className="space-y-3">
           {loading ? (
             <div className="text-center py-20 text-shield-text-lm">{t('home_loading')}</div>
-          ) : filteredJobs.map((job, index) => (
+          ) : listJobs.map((job, index) => (
             <React.Fragment key={job.id}>
               <JobCard job={job} />
-              {/* Alert Banner after the first job */}
+
+              {/* Job Alert Banner after first job */}
               {index === 0 && (
                 <div className="bg-shield-black rounded-xl p-4 md:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border border-shield-gray-line my-3 shadow-lg relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-24 h-24 bg-shield-navy-lt/5 rounded-bl-full pointer-events-none"></div>
@@ -308,7 +371,7 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
                       {t('alert_title')}
                     </h3>
                     <p className="text-shield-silver text-xs mb-3 max-w-2xl">
-                      {t('alert_sub')}
+                      {alertSub}
                     </p>
                     <div className="flex flex-wrap gap-2">
                       <span className="bg-shield-gray-dark text-shield-silver text-[11px] px-2.5 py-1 rounded-md border border-shield-gray-mid flex items-center">
@@ -326,22 +389,44 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
                   </div>
                 </div>
               )}
+
+              {/* Submit CV banner after the 8th job */}
+              {index === 7 && (
+                <div className="bg-white border-[1.5px] border-shield-navy-lt/30 rounded-xl p-4 md:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 my-3 relative overflow-hidden">
+                  <div className="absolute top-0 right-0 w-24 h-24 bg-shield-navy-lt/5 rounded-bl-full pointer-events-none"></div>
+                  <div className="relative z-10 flex-1">
+                    <h3 className="text-shield-text-l font-bold text-base mb-1 flex items-center gap-2">
+                      <FileText className="h-4 w-4 text-shield-navy-lt" />
+                      {cvBanner.title}
+                    </h3>
+                    <p className="text-shield-text-lm text-xs max-w-2xl">
+                      {cvBanner.text}
+                    </p>
+                  </div>
+                  <div className="relative z-10 w-full md:w-auto flex-shrink-0">
+                    <Link to="/submit-cv" onClick={() => window.scrollTo(0, 0)} className="w-full md:w-auto bg-shield-navy-lt hover:bg-shield-navy-mid text-white text-sm font-semibold px-5 py-2.5 rounded-lg whitespace-nowrap transition-colors block text-center">
+                      {cvBanner.btn}
+                    </Link>
+                  </div>
+                </div>
+              )}
             </React.Fragment>
           ))}
         </div>
       </div>
-    {/* Alert Modal */}
-    {showAlertModal && (
-        <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center px-4" onClick={() => setShowAlertModal(false)}>
+
+      {/* Alert Modal */}
+      {showAlertModal && (
+        <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center px-4" onClick={closeAlertModal}>
           <div className="bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-heading font-bold text-xl text-shield-text-l flex items-center gap-2">
                 <Bell className="h-5 w-5 text-[#f59e0b]" />
                 {t('alert_title')}
               </h3>
-              <button onClick={() => setShowAlertModal(false)}><X className="h-5 w-5 text-shield-text-lm hover:text-shield-text-l" /></button>
+              <button onClick={closeAlertModal}><X className="h-5 w-5 text-shield-text-lm hover:text-shield-text-l" /></button>
             </div>
-            <p className="text-shield-text-lm text-sm mb-6">{t('alert_sub')}</p>
+            <p className="text-shield-text-lm text-sm mb-6">{alertSub}</p>
             {alertSuccess ? (
               <div className="text-center py-4 text-green-600 font-semibold">{t('alert_success')}</div>
             ) : (
@@ -354,20 +439,23 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
                   onChange={e => setAlertEmail(e.target.value)}
                 />
                 <label className="flex items-start gap-2 mb-4 cursor-pointer">
-                <input
-                 type="checkbox"
-                 checked={alertConsent}
-                  onChange={e => setAlertConsent(e.target.checked)}
-                 className="mt-1 h-4 w-4 rounded border-shield-border-l text-shield-navy-lt focus:ring-shield-navy-lt cursor-pointer"
-                />
+                  <input
+                    type="checkbox"
+                    checked={alertConsent}
+                    onChange={e => setAlertConsent(e.target.checked)}
+                    className="mt-1 h-4 w-4 rounded border-shield-border-l text-shield-navy-lt focus:ring-shield-navy-lt cursor-pointer"
+                  />
                   <span className="text-xs text-shield-text-lm leading-relaxed">
                     {t('alert_consent')}
                   </span>
                 </label>
+                {alertError && (
+                  <p className="text-sm text-red-600 mb-4">{alertErrorText}</p>
+                )}
                 <button
                   onClick={handleAlertSubmit}
-                  disabled={alertSubmitting}
-                  className="w-full bg-shield-navy-lt hover:bg-shield-navy-mid text-white font-bold py-3 rounded-xl transition-colors"
+                  disabled={alertSubmitting || !alertEmail || !alertConsent}
+                  className="w-full bg-shield-navy-lt hover:bg-shield-navy-mid text-white font-bold py-3 rounded-xl transition-colors disabled:opacity-50"
                 >
                   {alertSubmitting ? '...' : t('alert_btn')}
                 </button>
