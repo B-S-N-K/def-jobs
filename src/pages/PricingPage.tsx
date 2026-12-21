@@ -44,7 +44,7 @@ export function PricingPage() {
       buttonColor: 'bg-shield-navy-lt hover:bg-shield-navy-mid',
       buttonText: t('new_pricing_get_started'),
       buttonAction: 'stripe',
-      priceId: 'price_1TEt6d38H9O33X70bRJhmozn',
+      priceId: 'price_1TEXU53xsBdv5VKAhM7VZHl4',
       features: [
         t('pf_everything_post'),
         t('pf_priority_placement'),
@@ -68,7 +68,7 @@ export function PricingPage() {
       buttonColor: 'bg-shield-navy-lt hover:bg-shield-navy-mid',
       buttonText: t('new_pricing_get_started'),
       buttonAction: 'stripe',
-      priceId: 'price_1TEt6x38H9O33X70NQyzMMjm',
+      priceId: 'price_1TEXU53xsBdv5VKA8BM7PV7H',
       badge: t('new_pricing_most_popular'),
       features: [
         t('pf_everything_promote'),
@@ -176,11 +176,12 @@ export function PricingPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ priceId, planName }),
       });
-      const { url } = await res.json();
-      window.location.href = url;
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.url) throw new Error(data.error || 'No checkout URL returned');
+      window.location.href = data.url;
     } catch (error) {
       console.error('Checkout error:', error);
-      alert('Failed to start checkout. Please try again.');
+      alert('Failed to start checkout. Please try again or contact hello@defjobs.eu.');
     } finally {
       setLoadingPlan(null);
     }
