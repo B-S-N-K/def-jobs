@@ -15,7 +15,7 @@ export function PrivacyPage() {
       </div>
 
       <div className="max-w-3xl mx-auto px-4 py-16">
-        <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-8 space-y-8">
+        <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-8 space-y-8">
 
           {/* 1. DATA CONTROLLER */}
           <section>
@@ -26,7 +26,7 @@ export function PrivacyPage() {
             <ul className="text-shield-text-lm space-y-1.5 text-sm leading-relaxed">
               <li><strong>Controller:</strong> Martin Shon, IČO: 21047987</li>
               <li><strong>Address:</strong> Available upon request via hello@defjobs.eu</li>
-              <li><strong>Email:</strong> <a href="mailto:hello@defjobs.eu" className="text-shield-navy-lt hover:underline">hello@defjobs.eu</a></li>
+              <li><strong>Email:</strong> <a href="mailto:hello@defjobs.eu" className="text-shield-link hover:underline">hello@defjobs.eu</a></li>
             </ul>
             <p className="text-shield-text-lm leading-relaxed text-sm mt-3">
               Personal data is processed in accordance with Regulation (EU) 2016/679 (GDPR), Czech Act No. 110/2019 Coll. on personal data processing, and the ePrivacy Directive (2002/58/EC) as transposed into Czech law.
@@ -47,7 +47,7 @@ export function PrivacyPage() {
           <section>
             <h2 className="font-heading font-bold text-xl text-shield-text-l uppercase tracking-wide mb-3">3. What Personal Data We Collect</h2>
 
-            <h3 className="font-heading font-bold text-sm text-shield-navy-lt uppercase tracking-wide mb-2 mt-4">3.1 Data you provide</h3>
+            <h3 className="font-heading font-bold text-sm text-shield-link uppercase tracking-wide mb-2 mt-4">3.1 Data you provide</h3>
             <ul className="list-disc list-inside text-shield-text-lm space-y-2 text-sm leading-relaxed">
               <li><strong>Job applications</strong> (listings published on DefJobs): full name, email address, optional cover message, CV as a PDF file</li>
               <li><strong>Talent pool:</strong> full name, email address, job function, preferred location, optional introduction, CV as a PDF file</li>
@@ -57,15 +57,15 @@ export function PrivacyPage() {
               <li><strong>Payments:</strong> processed by Stripe. We receive the customer email address, the amount and the selected plan. We never see your card details</li>
             </ul>
 
-            <h3 className="font-heading font-bold text-sm text-shield-navy-lt uppercase tracking-wide mb-2 mt-4">3.2 Data collected automatically</h3>
+            <h3 className="font-heading font-bold text-sm text-shield-link uppercase tracking-wide mb-2 mt-4">3.2 Data collected automatically</h3>
             <ul className="list-disc list-inside text-shield-text-lm space-y-2 text-sm leading-relaxed">
               <li><strong>Technical data:</strong> IP address, browser type and similar information are processed by our hosting provider as part of normal server operation and are kept in technical logs for a limited period set by the provider</li>
               <li><strong>Abuse protection:</strong> to limit the number of requests to our forms, your IP address is held temporarily in the memory of our server. It is not stored in our database</li>
               <li><strong>External listings:</strong> when you click the apply button on an external listing, we record only the listing ID and a timestamp. No IP address, browser data or user identifier is stored</li>
-              <li><strong>Analytics (Google Analytics 4)</strong> and <strong>advertising (Meta Pixel):</strong> only with your consent, see our <Link to="/cookies" className="text-shield-navy-lt hover:underline">Cookie Policy</Link></li>
+              <li><strong>Analytics (Google Analytics 4)</strong> and <strong>advertising (Meta Pixel):</strong> only with your consent, see our <Link to="/cookies" className="text-shield-link hover:underline">Cookie Policy</Link></li>
             </ul>
 
-            <h3 className="font-heading font-bold text-sm text-shield-navy-lt uppercase tracking-wide mb-2 mt-4">3.3 Data we do not ask for</h3>
+            <h3 className="font-heading font-bold text-sm text-shield-link uppercase tracking-wide mb-2 mt-4">3.3 Data we do not ask for</h3>
             <ul className="list-disc list-inside text-shield-text-lm space-y-2 text-sm leading-relaxed">
               <li>Special categories of personal data (Article 9 GDPR), such as health, religion, political opinions or ethnic origin. Please do not include them in your CV or messages</li>
               <li>Data about criminal convictions (Article 10 GDPR)</li>
@@ -159,7 +159,7 @@ export function PrivacyPage() {
               We share personal data only with the recipients below, under data processing terms in accordance with Article 28 GDPR:
             </p>
 
-            <h3 className="font-heading font-bold text-sm text-shield-navy-lt uppercase tracking-wide mb-2">5.1 Processors</h3>
+            <h3 className="font-heading font-bold text-sm text-shield-link uppercase tracking-wide mb-2">5.1 Processors</h3>
             <ul className="list-disc list-inside text-shield-text-lm space-y-2 text-sm leading-relaxed">
               <li><strong>Supabase Inc.</strong> (USA) - database and CV file storage. Our project is hosted in an EU region (Ireland). As the provider is a US company, transfers are covered by standard contractual clauses.</li>
               <li><strong>Railway Corp.</strong> (USA) - application hosting. Transfer: standard contractual clauses.</li>
@@ -170,7 +170,7 @@ export function PrivacyPage() {
               <li><strong>Meta Platforms Ireland Ltd. / Meta Platforms Inc.</strong> - advertising measurement (only with your consent).</li>
             </ul>
 
-            <h3 className="font-heading font-bold text-sm text-shield-navy-lt uppercase tracking-wide mb-2 mt-4">5.2 Employers (separate controllers)</h3>
+            <h3 className="font-heading font-bold text-sm text-shield-link uppercase tracking-wide mb-2 mt-4">5.2 Employers (separate controllers)</h3>
             <p className="text-shield-text-lm text-sm leading-relaxed mb-2">
               When you apply for a listing published on DefJobs, your name, email address, message and CV are made available to the employer of that listing through a secure employer portal. The employer receives a unique, random link that expires after 90 days. CV files are not sent as attachments. Employers open them through temporary links that expire after 1 hour.
             </p>
@@ -178,12 +178,12 @@ export function PrivacyPage() {
               Once an employer has viewed or downloaded your data, it becomes an independent controller of that data. We recommend reading the employer&apos;s own privacy policy.
             </p>
 
-            <h3 className="font-heading font-bold text-sm text-shield-navy-lt uppercase tracking-wide mb-2 mt-4">5.3 External listings</h3>
+            <h3 className="font-heading font-bold text-sm text-shield-link uppercase tracking-wide mb-2 mt-4">5.3 External listings</h3>
             <p className="text-shield-text-lm text-sm leading-relaxed">
               Some listings lead to the employer&apos;s own website. When you click the apply button, you leave DefJobs and the employer&apos;s privacy policy applies. We do not receive or store your application, only the anonymous click described in section 4.6.
             </p>
 
-            <h3 className="font-heading font-bold text-sm text-shield-navy-lt uppercase tracking-wide mb-2 mt-4">5.4 We do NOT share data with</h3>
+            <h3 className="font-heading font-bold text-sm text-shield-link uppercase tracking-wide mb-2 mt-4">5.4 We do NOT share data with</h3>
             <ul className="list-disc list-inside text-shield-text-lm space-y-2 text-sm leading-relaxed">
               <li>Data brokers or resellers</li>
               <li>Third parties for their own marketing purposes</li>
@@ -207,7 +207,7 @@ export function PrivacyPage() {
           <section>
             <h2 className="font-heading font-bold text-xl text-shield-text-l uppercase tracking-wide mb-3">7. Your Rights Under GDPR</h2>
             <p className="text-shield-text-lm leading-relaxed text-sm mb-3">
-              Contact <a href="mailto:hello@defjobs.eu" className="text-shield-navy-lt hover:underline">hello@defjobs.eu</a> to exercise any right. We respond within 30 days.
+              Contact <a href="mailto:hello@defjobs.eu" className="text-shield-link hover:underline">hello@defjobs.eu</a> to exercise any right. We respond within 30 days.
             </p>
             <ul className="list-disc list-inside text-shield-text-lm space-y-2 text-sm leading-relaxed">
               <li><strong>Right of access</strong> (Art. 15) - request a copy of the personal data we hold about you</li>
@@ -217,7 +217,7 @@ export function PrivacyPage() {
               <li><strong>Right to data portability</strong> (Art. 20) - receive your data in a structured format</li>
               <li><strong>Right to object</strong> (Art. 21) - object to processing based on legitimate interest</li>
               <li><strong>Right to withdraw consent</strong> (Art. 7(3)) - at any time. For analytics and marketing cookies use the Cookie Settings link in the footer</li>
-              <li><strong>Right to lodge a complaint</strong> - Czech supervisory authority: Úřad pro ochranu osobních údajů (ÚOOÚ), Pplk. Sochora 27, 170 00 Praha 7, <a href="https://www.uoou.cz" target="_blank" rel="noopener noreferrer" className="text-shield-navy-lt hover:underline">www.uoou.cz</a></li>
+              <li><strong>Right to lodge a complaint</strong> - Czech supervisory authority: Úřad pro ochranu osobních údajů (ÚOOÚ), Pplk. Sochora 27, 170 00 Praha 7, <a href="https://www.uoou.cz" target="_blank" rel="noopener noreferrer" className="text-shield-link hover:underline">www.uoou.cz</a></li>
             </ul>
           </section>
 
@@ -274,7 +274,7 @@ export function PrivacyPage() {
             <h2 className="font-heading font-bold text-xl text-shield-text-l uppercase tracking-wide mb-3">12. Contact</h2>
             <p className="text-shield-text-lm leading-relaxed">
               For privacy questions or data requests, contact us at{' '}
-              <a href="mailto:hello@defjobs.eu" className="text-shield-navy-lt hover:underline">hello@defjobs.eu</a>.
+              <a href="mailto:hello@defjobs.eu" className="text-shield-link hover:underline">hello@defjobs.eu</a>.
             </p>
           </section>
 

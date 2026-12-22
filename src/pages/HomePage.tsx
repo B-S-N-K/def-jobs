@@ -191,18 +191,18 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
         </div>
 
         <div className="absolute bottom-0 left-0 w-full h-[140px] pointer-events-none z-20" style={{
-          background: 'linear-gradient(to bottom, rgba(17,17,17,0) 0%, rgba(17,17,17,0.6) 45%, rgba(17,17,17,1) 78%, #ffffff 100%)'
+          background: 'linear-gradient(to bottom, rgba(17,17,17,0) 0%, rgba(17,17,17,0.6) 45%, rgba(17,17,17,1) 78%, var(--color-shield-card-bg) 100%)'
         }}></div>
       </div>
 
       {/* Featured Companies Section */}
-      <div className="bg-white py-12 px-4 relative z-30">
+      <div className="bg-shield-card-bg py-12 px-4 relative z-30">
         <p className="text-center text-sm text-shield-text-lm mb-6 tracking-wide">
           {t('featured_label')} <Link to="/companies" className="text-shield-text-l font-semibold underline underline-offset-4">{t('featured_link')}</Link>{t('featured_label2')}
         </p>
         <div className="flex flex-wrap justify-center gap-4 max-w-5xl mx-auto">
           {['Rheinmetall', 'Thales', 'Airbus'].map(company => (
-            <div key={company} onClick={() => { setKeyword(company); setAppliedKeyword(company); }} className="flex items-center gap-3 bg-white border-[1.5px] border-shield-border-l rounded-xl px-5 py-3 min-w-[195px] cursor-pointer hover:border-shield-navy-lt hover:shadow-[0_4px_20px_rgba(42,82,152,0.1)] hover:-translate-y-0.5 transition-all">
+            <div key={company} onClick={() => { setKeyword(company); setAppliedKeyword(company); }} className="flex items-center gap-3 bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-xl px-5 py-3 min-w-[195px] cursor-pointer hover:border-shield-navy-lt hover:shadow-[0_4px_20px_rgba(42,82,152,0.1)] hover:-translate-y-0.5 transition-all">
               <div className="w-11 h-11 rounded-lg bg-shield-bg-light border border-shield-border-l flex items-center justify-center font-heading font-bold text-sm text-shield-text-l">
                 {company.substring(0, 2).toUpperCase()}
               </div>
@@ -221,7 +221,7 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
           {t('search_heading')}
         </h2>
 
-        <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-5 shadow-[0_8px_36px_rgba(0,0,0,0.13)]">
+        <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-5 shadow-[0_8px_36px_rgba(0,0,0,0.13)]">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
             <div className="flex items-center gap-2 bg-shield-bg-light border-[1.5px] border-shield-border-l rounded-xl px-4 py-2.5 focus-within:border-shield-navy-lt transition-colors">
               <Search className="h-4 w-4 text-shield-text-lm opacity-60" />
@@ -276,25 +276,25 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
           {(appliedKeyword || appliedLocation || appliedJobType || appliedJobFunction) && (
             <div className="flex flex-wrap gap-2 mb-3">
               {appliedKeyword && (
-                <span className="inline-flex items-center gap-1.5 bg-shield-navy-lt/10 text-shield-navy-lt text-xs font-medium px-3 py-1.5 rounded-lg border border-shield-navy-lt/30">
+                <span className="inline-flex items-center gap-1.5 bg-shield-navy-lt/10 text-shield-link text-xs font-medium px-3 py-1.5 rounded-lg border border-shield-navy-lt/30">
                   {appliedKeyword}
                   <button onClick={() => { setKeyword(''); setAppliedKeyword(''); }}><X className="h-3 w-3" /></button>
                 </span>
               )}
               {appliedLocation && (
-                <span className="inline-flex items-center gap-1.5 bg-shield-navy-lt/10 text-shield-navy-lt text-xs font-medium px-3 py-1.5 rounded-lg border border-shield-navy-lt/30">
+                <span className="inline-flex items-center gap-1.5 bg-shield-navy-lt/10 text-shield-link text-xs font-medium px-3 py-1.5 rounded-lg border border-shield-navy-lt/30">
                   {appliedLocation}
                   <button onClick={() => { setLocation(''); setAppliedLocation(''); }}><X className="h-3 w-3" /></button>
                 </span>
               )}
               {appliedJobFunction && (
-                <span className="inline-flex items-center gap-1.5 bg-shield-navy-lt/10 text-shield-navy-lt text-xs font-medium px-3 py-1.5 rounded-lg border border-shield-navy-lt/30">
+                <span className="inline-flex items-center gap-1.5 bg-shield-navy-lt/10 text-shield-link text-xs font-medium px-3 py-1.5 rounded-lg border border-shield-navy-lt/30">
                   {appliedJobFunction}
                   <button onClick={() => { setJobFunction(''); setAppliedJobFunction(''); }}><X className="h-3 w-3" /></button>
                 </span>
               )}
               {appliedJobType && (
-                <span className="inline-flex items-center gap-1.5 bg-shield-navy-lt/10 text-shield-navy-lt text-xs font-medium px-3 py-1.5 rounded-lg border border-shield-navy-lt/30">
+                <span className="inline-flex items-center gap-1.5 bg-shield-navy-lt/10 text-shield-link text-xs font-medium px-3 py-1.5 rounded-lg border border-shield-navy-lt/30">
                   {appliedJobType}
                   <button onClick={() => { setJobType(''); setAppliedJobType(''); }}><X className="h-3 w-3" /></button>
                 </span>
@@ -318,11 +318,11 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
       <div className="max-w-4xl mx-auto px-4 pb-24">
         <div className="flex items-center justify-between mb-5 pb-4 border-b-[1.5px] border-shield-border-l">
           <p className="font-semibold text-sm text-shield-text-l">
-            <strong className="font-heading text-lg text-shield-navy-lt tracking-wide mr-1">{filteredJobs.length}</strong>
+            <strong className="font-heading text-lg text-shield-link tracking-wide mr-1">{filteredJobs.length}</strong>
             {t('open_positions')}
           </p>
           <select
-            className="bg-white border-[1.5px] border-shield-border-l rounded-lg px-3 py-1.5 text-sm text-shield-text-l outline-none cursor-pointer"
+            className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-lg px-3 py-1.5 text-sm text-shield-text-l outline-none cursor-pointer"
             value={sortBy}
             onChange={e => setSortBy(e.target.value)}
           >
@@ -332,7 +332,7 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
         </div>
 
         {/* Hire Banner */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between bg-white border-[1.5px] border-shield-border-l border-l-4 border-l-shield-navy-lt rounded-xl p-4 mb-6 gap-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between bg-shield-card-bg border-[1.5px] border-shield-border-l border-l-4 border-l-shield-navy-lt rounded-xl p-4 mb-6 gap-4">
           <p className="text-sm text-shield-text-lm">{t('banner_text')}</p>
           <Link to="/pricing" onClick={() => window.scrollTo(0, 0)} className="bg-shield-black hover:bg-shield-navy-lt text-white text-sm font-semibold px-5 py-2 rounded-lg whitespace-nowrap transition-colors">
             {t('banner_btn')}
@@ -343,7 +343,7 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
         {!loading && showHomeFeatured && (
           <div className="mb-6">
             <h3 className="flex items-center gap-2 font-heading font-bold text-sm text-shield-text-l uppercase tracking-wide mb-3">
-              <Star className="h-4 w-4 text-shield-navy-lt" />
+              <Star className="h-4 w-4 text-shield-link" />
               {featuredHeading}
             </h3>
             <div className="space-y-3">
@@ -392,11 +392,11 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
 
               {/* Submit CV banner after the 8th job */}
               {index === 7 && (
-                <div className="bg-white border-[1.5px] border-shield-navy-lt/30 rounded-xl p-4 md:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 my-3 relative overflow-hidden">
+                <div className="bg-shield-card-bg border-[1.5px] border-shield-navy-lt/30 rounded-xl p-4 md:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 my-3 relative overflow-hidden">
                   <div className="absolute top-0 right-0 w-24 h-24 bg-shield-navy-lt/5 rounded-bl-full pointer-events-none"></div>
                   <div className="relative z-10 flex-1">
                     <h3 className="text-shield-text-l font-bold text-base mb-1 flex items-center gap-2">
-                      <FileText className="h-4 w-4 text-shield-navy-lt" />
+                      <FileText className="h-4 w-4 text-shield-link" />
                       {cvBanner.title}
                     </h3>
                     <p className="text-shield-text-lm text-xs max-w-2xl">
@@ -418,7 +418,7 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
       {/* Alert Modal */}
       {showAlertModal && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center px-4" onClick={closeAlertModal}>
-          <div className="bg-white rounded-2xl p-8 max-w-md w-full shadow-2xl" onClick={e => e.stopPropagation()}>
+          <div className="bg-shield-card-bg rounded-2xl p-8 max-w-md w-full shadow-2xl" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-heading font-bold text-xl text-shield-text-l flex items-center gap-2">
                 <Bell className="h-5 w-5 text-[#f59e0b]" />
@@ -443,7 +443,7 @@ export function HomePage({ scrollToJobs = false }: { scrollToJobs?: boolean }) {
                     type="checkbox"
                     checked={alertConsent}
                     onChange={e => setAlertConsent(e.target.checked)}
-                    className="mt-1 h-4 w-4 rounded border-shield-border-l text-shield-navy-lt focus:ring-shield-navy-lt cursor-pointer"
+                    className="mt-1 h-4 w-4 rounded border-shield-border-l text-shield-link focus:ring-shield-navy-lt cursor-pointer"
                   />
                   <span className="text-xs text-shield-text-lm leading-relaxed">
                     {t('alert_consent')}

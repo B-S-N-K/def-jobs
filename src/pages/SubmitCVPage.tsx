@@ -70,7 +70,7 @@ export function SubmitCVPage() {
 
       <div className="max-w-2xl mx-auto px-4 py-16">
         {submitted ? (
-          <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-12 text-center shadow-[0_8px_36px_rgba(0,0,0,0.08)]">
+          <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-12 text-center shadow-[0_8px_36px_rgba(0,0,0,0.08)]">
             <div className="flex justify-center mb-6">
               <div className="h-20 w-20 bg-green-50 rounded-full flex items-center justify-center">
                 <CheckCircle className="h-10 w-10 text-green-500" />
@@ -82,7 +82,7 @@ export function SubmitCVPage() {
             </p>
           </div>
         ) : (
-          <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl shadow-[0_8px_36px_rgba(0,0,0,0.13)] overflow-hidden">
+          <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl shadow-[0_8px_36px_rgba(0,0,0,0.13)] overflow-hidden">
             <form onSubmit={handleSubmit} className="p-8 space-y-6">
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -200,11 +200,11 @@ export function SubmitCVPage() {
                   type="checkbox"
                   checked={consent}
                   onChange={e => setConsent(e.target.checked)}
-                  className="mt-1 h-4 w-4 rounded border-shield-border-l text-shield-navy-lt focus:ring-shield-navy-lt cursor-pointer"
+                  className="mt-1 h-4 w-4 rounded border-shield-border-l text-shield-link focus:ring-shield-navy-lt cursor-pointer"
                 />
                 <span className="text-xs text-shield-text-lm leading-relaxed">
                   I agree that my CV and personal data will be stored in the DefJobs talent pool and may be shared with relevant defense and aerospace employers. I accept the{' '}
-                  <a href="/privacy" className="text-shield-navy-lt hover:underline">Privacy Policy</a>.
+                  <a href="/privacy" className="text-shield-link hover:underline">Privacy Policy</a>.
                 </span>
               </label>
 

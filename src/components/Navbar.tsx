@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react';
 import { Logo } from '@/components/Logo';
 import { cn } from '@/lib/utils';
 import { useTranslation } from '@/lib/i18n';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 export function Navbar() {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -33,6 +34,7 @@ export function Navbar() {
             </div>
           </div>
           <div className="hidden md:flex items-center gap-4">
+            <ThemeToggle />
             {/* Language Switcher */}
             <div className="flex items-center gap-1 bg-shield-gray-dark border border-shield-gray-mid rounded-md px-1.5 py-1 flex-shrink-0">
               <button 
@@ -57,6 +59,7 @@ export function Navbar() {
             </Link>
           </div>
           <div className="flex items-center md:hidden gap-3">
+            <ThemeToggle />
             <div className="flex items-center gap-1 bg-shield-gray-dark border border-shield-gray-mid rounded-md px-1 py-0.5">
               <button 
                 onClick={() => setLang('cs')}

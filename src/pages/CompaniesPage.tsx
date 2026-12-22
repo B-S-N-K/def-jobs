@@ -49,7 +49,7 @@ export function CompaniesPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {companies.map(company => (
-              <div key={company.id} className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-6 hover:border-shield-navy-lt hover:shadow-[0_8px_36px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all">
+              <div key={company.id} className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-6 hover:border-shield-navy-lt hover:shadow-[0_8px_36px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all">
                 <div className="flex items-center gap-4 mb-4">
                   <div className="w-14 h-14 rounded-xl bg-shield-bg-light border border-shield-border-l flex items-center justify-center font-heading font-bold text-lg text-shield-text-l">
                     {company.name.substring(0, 2).toUpperCase()}
@@ -69,7 +69,7 @@ export function CompaniesPage() {
                   href={company.website} 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="text-shield-navy-lt text-sm font-medium hover:underline"
+                  className="text-shield-link text-sm font-medium hover:underline"
                 >
                   Visit website →
                 </a>

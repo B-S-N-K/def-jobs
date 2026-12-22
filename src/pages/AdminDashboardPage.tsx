@@ -315,9 +315,9 @@ export function AdminDashboardPage() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`bg-white border-[1.5px] rounded-2xl p-4 text-left hover:border-shield-navy-lt transition-all ${activeTab === tab.id ? 'border-shield-navy-lt' : 'border-shield-border-l'}`}
+              className={`bg-shield-card-bg border-[1.5px] rounded-2xl p-4 text-left hover:border-shield-navy-lt transition-all ${activeTab === tab.id ? 'border-shield-navy-lt' : 'border-shield-border-l'}`}
             >
-              <tab.icon className={`h-5 w-5 mb-2 ${tab.id === 'trash' ? 'text-red-400' : 'text-shield-navy-lt'}`} />
+              <tab.icon className={`h-5 w-5 mb-2 ${tab.id === 'trash' ? 'text-red-400' : 'text-shield-link'}`} />
               <div className="font-heading font-bold text-xl text-shield-text-l leading-none mb-1">
                 {tab.count === null ? '\u00A0' : tab.count}
               </div>
@@ -342,12 +342,12 @@ export function AdminDashboardPage() {
             <div className="space-y-3">
               {jobs.length === 0 && <div className="text-center py-12 text-shield-text-lm">No listings yet.</div>}
               {jobs.map(job => (
-                <div key={job.id} className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-5 flex items-center justify-between gap-4">
+                <div key={job.id} className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-5 flex items-center justify-between gap-4">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
                       <h3 className="font-bold text-shield-text-l truncate">{job.title}</h3>
                       {job.plan && job.plan !== 'post' && (
-                        <span className="text-xs bg-shield-navy-lt/10 text-shield-navy-lt px-2 py-0.5 rounded-full font-semibold capitalize">{job.plan}</span>
+                        <span className="text-xs bg-shield-navy-lt/10 text-shield-link px-2 py-0.5 rounded-full font-semibold capitalize">{job.plan}</span>
                       )}
                       {job.is_external && <span className="text-xs bg-shield-bg-light text-shield-text-lm px-2 py-0.5 rounded-full font-semibold border border-shield-border-l">External</span>}
                     </div>
@@ -358,13 +358,13 @@ export function AdminDashboardPage() {
                       value={job.plan || (job.featured ? 'promote' : 'post')}
                       onChange={e => handleSetPlan(job, e.target.value)}
                       title="Listing plan"
-                      className="text-xs font-semibold px-2 py-1.5 rounded-lg border border-shield-border-l bg-white text-shield-text-l outline-none cursor-pointer"
+                      className="text-xs font-semibold px-2 py-1.5 rounded-lg border border-shield-border-l bg-shield-card-bg text-shield-text-l outline-none cursor-pointer"
                     >
                       {Object.entries(PLAN_LABELS).map(([value, label]) => (
                         <option key={value} value={value}>{label}</option>
                       ))}
                     </select>
-                    <button onClick={() => navigate(`/jobs/${job.id}`)} className="p-2 text-shield-text-lm hover:text-shield-navy-lt transition-colors" title="View">
+                    <button onClick={() => navigate(`/jobs/${job.id}`)} className="p-2 text-shield-text-lm hover:text-shield-link transition-colors" title="View">
                       <Eye className="h-4 w-4" />
                     </button>
                     <button onClick={() => handleSoftDelete(job.id)} className="p-2 text-shield-text-lm hover:text-red-500 transition-colors" title="Move to Trash">
@@ -391,7 +391,7 @@ export function AdminDashboardPage() {
             ) : (
               <div className="space-y-3">
                 {pendingJobs.map(job => (
-                  <div key={job.id} className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-5">
+                  <div key={job.id} className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-5">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex-1 min-w-0">
                         <h3 className="font-bold text-shield-text-l">{job.title}</h3>
@@ -415,7 +415,7 @@ export function AdminDashboardPage() {
                           value={pendingPlans[job.id] || 'post'}
                           onChange={e => setPendingPlans(prev => ({ ...prev, [job.id]: e.target.value }))}
                           title="Plan the employer paid for"
-                          className="text-xs font-semibold px-2 py-1.5 rounded-lg border border-shield-border-l bg-white text-shield-text-l outline-none cursor-pointer"
+                          className="text-xs font-semibold px-2 py-1.5 rounded-lg border border-shield-border-l bg-shield-card-bg text-shield-text-l outline-none cursor-pointer"
                         >
                           {Object.entries(PLAN_LABELS).map(([value, label]) => (
                             <option key={value} value={value}>{label}</option>
@@ -452,7 +452,7 @@ export function AdminDashboardPage() {
             ) : (
               <div className="space-y-3">
                 {trashedJobs.map(job => (
-                  <div key={job.id} className="bg-white border-[1.5px] border-red-200 rounded-2xl p-5 flex items-center justify-between gap-4 opacity-75">
+                  <div key={job.id} className="bg-shield-card-bg border-[1.5px] border-red-200 rounded-2xl p-5 flex items-center justify-between gap-4 opacity-75">
                     <div className="flex-1 min-w-0">
                       <h3 className="font-bold text-shield-text-l truncate">{job.title}</h3>
                       <p className="text-shield-text-lm text-sm">{job.company} · {job.location}</p>
@@ -486,7 +486,7 @@ export function AdminDashboardPage() {
               {applications.length === 0 ? (
                 <div className="text-center py-12 text-shield-text-lm">No applications yet.</div>
               ) : applications.map(app => (
-                <div key={app.id} className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-5">
+                <div key={app.id} className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-5">
                   <div className="flex items-center justify-between mb-2">
                     <h3 className="font-bold text-shield-text-l">{app.name}</h3>
                     <div className="flex items-center gap-3">
@@ -497,13 +497,13 @@ export function AdminDashboardPage() {
                     </div>
                   </div>
                   {app.jobs && (
-                    <p className="text-xs font-semibold text-shield-navy-lt mb-2 bg-shield-navy-lt/10 px-2 py-1 rounded-lg inline-block">
+                    <p className="text-xs font-semibold text-shield-link mb-2 bg-shield-navy-lt/10 px-2 py-1 rounded-lg inline-block">
                       {app.jobs.title} · {app.jobs.company}
                     </p>
                   )}
                   <p className="text-shield-text-lm text-sm mb-1">{app.email}</p>
                   {app.cv_url && (
-                    <button onClick={() => handleDownloadCv(app.cv_url)} className="text-shield-navy-lt text-sm hover:underline">
+                    <button onClick={() => handleDownloadCv(app.cv_url)} className="text-shield-link text-sm hover:underline">
                       Download CV →
                     </button>
                   )}
@@ -518,7 +518,7 @@ export function AdminDashboardPage() {
         {activeTab === 'alerts' && (
           <div>
             <h2 className="font-heading font-bold text-xl text-shield-text-l uppercase mb-4">Job Alerts</h2>
-            <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl overflow-hidden">
+            <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl overflow-hidden">
               <div className="grid grid-cols-5 gap-4 px-6 py-3 bg-shield-bg-light border-b border-shield-border-l text-xs font-bold text-shield-text-lm uppercase tracking-wider">
                 <span>Email</span>
                 <span>Keyword</span>
@@ -551,7 +551,7 @@ export function AdminDashboardPage() {
               {contacts.length === 0 ? (
                 <div className="text-center py-12 text-shield-text-lm">No messages yet.</div>
               ) : contacts.map(contact => (
-                <div key={contact.id} className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-5">
+                <div key={contact.id} className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-5">
                   <div className="flex items-center justify-between mb-2">
                     <h3 className="font-bold text-shield-text-l">{contact.name}</h3>
                     <div className="flex items-center gap-3">
@@ -575,7 +575,7 @@ export function AdminDashboardPage() {
               {talentPool.length === 0 ? (
                 <div className="text-center py-12 text-shield-text-lm">No CV submissions yet.</div>
               ) : talentPool.map(entry => (
-                <div key={entry.id} className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-5">
+                <div key={entry.id} className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-5">
                   <div className="flex items-center justify-between mb-2">
                     <h3 className="font-bold text-shield-text-l">{entry.name}</h3>
                     <div className="flex items-center gap-3">
@@ -585,11 +585,11 @@ export function AdminDashboardPage() {
                   </div>
                   <p className="text-shield-text-lm text-sm mb-1">{entry.email}</p>
                   <div className="flex gap-2 mb-2">
-                    {entry.job_function && <span className="text-xs bg-shield-navy-lt/10 text-shield-navy-lt px-2 py-0.5 rounded-full">{entry.job_function}</span>}
+                    {entry.job_function && <span className="text-xs bg-shield-navy-lt/10 text-shield-link px-2 py-0.5 rounded-full">{entry.job_function}</span>}
                     {entry.location_preference && <span className="text-xs bg-shield-bg-light text-shield-text-lm px-2 py-0.5 rounded-full border border-shield-border-l">{entry.location_preference}</span>}
                   </div>
                   {entry.cv_url && (
-                    <button onClick={() => handleDownloadCv(entry.cv_url)} className="text-shield-navy-lt text-sm hover:underline">
+                    <button onClick={() => handleDownloadCv(entry.cv_url)} className="text-shield-link text-sm hover:underline">
                       Download CV →
                     </button>
                   )}
@@ -604,7 +604,7 @@ export function AdminDashboardPage() {
         {activeTab === 'tokens' && (
           <div>
             <h2 className="font-heading font-bold text-xl text-shield-text-l uppercase mb-4">Generate Employer Portal</h2>
-            <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-6">
+            <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-6">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                 <div>
                   <label className={labelClass}>Job</label>
@@ -655,7 +655,7 @@ export function AdminDashboardPage() {
               The listing goes live after you confirm. For listings that lead to an employer's own page, write the summary in your own words
               (2-3 sentences), do not copy the employer's text, link only to the employer's own page and use no logos.
             </p>
-            <form onSubmit={handleCreateExternal} className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-6 space-y-4">
+            <form onSubmit={handleCreateExternal} className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-6 space-y-4">
               <div>
                 <label className={labelClass}>How do candidates apply?</label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -764,16 +764,16 @@ export function AdminDashboardPage() {
               Counts clicks on the apply button only. Nothing else is stored (no IP address, no browser data), and you cannot see who completed an application.
             </p>
             <div className="grid grid-cols-2 gap-4 mb-6 max-w-md">
-              <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-5">
-                <div className="font-heading font-bold text-3xl text-shield-navy-lt">{clickStats?.total ?? 0}</div>
+              <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-5">
+                <div className="font-heading font-bold text-3xl text-shield-link">{clickStats?.total ?? 0}</div>
                 <div className="text-shield-text-lm text-sm">Total clicks</div>
               </div>
-              <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-5">
-                <div className="font-heading font-bold text-3xl text-shield-navy-lt">{clickStats?.last7 ?? 0}</div>
+              <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-5">
+                <div className="font-heading font-bold text-3xl text-shield-link">{clickStats?.last7 ?? 0}</div>
                 <div className="text-shield-text-lm text-sm">Last 7 days</div>
               </div>
             </div>
-            <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl overflow-hidden">
+            <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl overflow-hidden">
               <div className="grid grid-cols-4 gap-4 px-6 py-3 bg-shield-bg-light border-b border-shield-border-l text-xs font-bold text-shield-text-lm uppercase tracking-wider">
                 <span className="col-span-2">Listing</span>
                 <span>Total</span>
@@ -817,7 +817,7 @@ export function AdminDashboardPage() {
             className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center px-4"
             onClick={() => !publishing && setConfirmDialog(null)}
           >
-            <div className="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl" onClick={e => e.stopPropagation()}>
+            <div className="bg-shield-card-bg rounded-2xl p-6 max-w-md w-full shadow-2xl" onClick={e => e.stopPropagation()}>
               <h3 className="font-heading font-bold text-lg text-shield-text-l uppercase mb-1">Publish this listing?</h3>
               <p className="text-shield-text-lm text-sm mb-4">It becomes visible on defjobs.eu immediately.</p>
               <div className="bg-shield-bg-light border border-shield-border-l rounded-xl p-4 mb-4 text-sm space-y-1">

@@ -47,23 +47,23 @@ export function ContactPage() {
 
           {/* Contact Info */}
           <div className="space-y-6">
-            <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-6">
+            <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-6">
               <div className="flex items-center gap-3 mb-3">
                 <div className="h-10 w-10 bg-shield-navy-lt/10 rounded-xl flex items-center justify-center">
-                  <Mail className="h-5 w-5 text-shield-navy-lt" />
+                  <Mail className="h-5 w-5 text-shield-link" />
                 </div>
                 <h3 className="font-bold text-shield-text-l">Email Us</h3>
               </div>
               <p className="text-shield-text-lm text-sm mb-2">For general enquiries:</p>
-              <a href="mailto:hello@defjobs.eu" className="text-shield-navy-lt font-semibold hover:underline">
+              <a href="mailto:hello@defjobs.eu" className="text-shield-link font-semibold hover:underline">
                 hello@defjobs.eu
               </a>
             </div>
 
-            <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-6">
+            <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-6">
               <div className="flex items-center gap-3 mb-3">
                 <div className="h-10 w-10 bg-shield-navy-lt/10 rounded-xl flex items-center justify-center">
-                  <Building2 className="h-5 w-5 text-shield-navy-lt" />
+                  <Building2 className="h-5 w-5 text-shield-link" />
                 </div>
                 <h3 className="font-bold text-shield-text-l">For Employers</h3>
               </div>
@@ -72,10 +72,10 @@ export function ContactPage() {
               </p>
             </div>
 
-            <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-6">
+            <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-6">
               <div className="flex items-center gap-3 mb-3">
                 <div className="h-10 w-10 bg-shield-navy-lt/10 rounded-xl flex items-center justify-center">
-                  <MessageSquare className="h-5 w-5 text-shield-navy-lt" />
+                  <MessageSquare className="h-5 w-5 text-shield-link" />
                 </div>
                 <h3 className="font-bold text-shield-text-l">For Candidates</h3>
               </div>
@@ -86,7 +86,7 @@ export function ContactPage() {
           </div>
 
           {/* Contact Form */}
-          <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-8">
+          <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-8">
             {submitted ? (
               <div className="text-center py-12">
                 <div className="flex justify-center mb-4">
@@ -138,11 +138,11 @@ export function ContactPage() {
                       type="checkbox"
                       checked={consent}
                       onChange={e => setConsent(e.target.checked)}
-                      className="mt-1 h-4 w-4 rounded border-shield-border-l text-shield-navy-lt focus:ring-shield-navy-lt cursor-pointer"
+                      className="mt-1 h-4 w-4 rounded border-shield-border-l text-shield-link focus:ring-shield-navy-lt cursor-pointer"
                     />
                     <span className="text-xs text-shield-text-lm leading-relaxed">
                       I agree to be contacted and accept the{' '}
-                      <a href="/privacy" className="text-shield-navy-lt hover:underline">Privacy Policy</a>.
+                      <a href="/privacy" className="text-shield-link hover:underline">Privacy Policy</a>.
                     </span>
                   </label>
                   <button

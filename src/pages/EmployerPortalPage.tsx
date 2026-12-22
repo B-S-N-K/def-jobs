@@ -74,7 +74,7 @@ export function EmployerPortalPage() {
 
   if (error) return (
     <div className="min-h-screen bg-shield-bg-light flex items-center justify-center px-4">
-      <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-8 max-w-md w-full text-center">
+      <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-8 max-w-md w-full text-center">
         <div className="flex justify-center mb-4">
           <div className="h-14 w-14 bg-shield-bg-light border border-shield-border-l rounded-full flex items-center justify-center">
             <Lock className="h-6 w-6 text-shield-text-lm" />
@@ -82,7 +82,7 @@ export function EmployerPortalPage() {
         </div>
         <h2 className="font-heading font-bold text-xl text-shield-text-l uppercase mb-2">Access Denied</h2>
         <p className="text-shield-text-lm text-sm">{error}</p>
-        <p className="text-shield-text-lm text-xs mt-4">If you believe this is an error, contact us at <a href="mailto:hello@defjobs.eu" className="text-shield-navy-lt hover:underline">hello@defjobs.eu</a></p>
+        <p className="text-shield-text-lm text-xs mt-4">If you believe this is an error, contact us at <a href="mailto:hello@defjobs.eu" className="text-shield-link hover:underline">hello@defjobs.eu</a></p>
       </div>
     </div>
   );
@@ -113,7 +113,7 @@ export function EmployerPortalPage() {
         </div>
 
         {/* Job Card */}
-        <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-6 mb-8">
+        <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-6 mb-8">
           <div className="flex items-start justify-between gap-4">
             <div>
               <h2 className="font-heading font-bold text-xl text-shield-text-l mb-1">{data.job.title}</h2>
@@ -125,7 +125,7 @@ export function EmployerPortalPage() {
               </div>
             </div>
             <div className="text-right flex-shrink-0">
-              <div className="font-heading font-bold text-3xl text-shield-navy-lt">{data.applications.length}</div>
+              <div className="font-heading font-bold text-3xl text-shield-link">{data.applications.length}</div>
               <div className="text-shield-text-lm text-xs flex items-center gap-1 justify-end">
                 <Users className="h-3 w-3" />
                 Applications
@@ -140,7 +140,7 @@ export function EmployerPortalPage() {
         </h2>
 
         {data.applications.length === 0 ? (
-          <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-12 text-center">
+          <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-12 text-center">
             <div className="flex justify-center mb-4">
               <div className="h-14 w-14 bg-shield-bg-light border border-shield-border-l rounded-full flex items-center justify-center">
                 <Inbox className="h-6 w-6 text-shield-text-lm" />
@@ -152,11 +152,11 @@ export function EmployerPortalPage() {
         ) : (
           <div className="space-y-4">
             {data.applications.map(app => (
-              <div key={app.id} className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-6">
+              <div key={app.id} className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-6">
                 <div className="flex items-start justify-between gap-4 mb-3">
                   <div>
                     <h3 className="font-bold text-shield-text-l text-lg">{app.name}</h3>
-                    <a href={`mailto:${app.email}`} className="text-shield-navy-lt text-sm hover:underline">{app.email}</a>
+                    <a href={`mailto:${app.email}`} className="text-shield-link text-sm hover:underline">{app.email}</a>
                   </div>
                   <div className="flex items-center gap-3 flex-shrink-0">
                     <span className="text-xs text-shield-text-lm">{new Date(app.created_at).toLocaleDateString()}</span>
@@ -183,7 +183,7 @@ export function EmployerPortalPage() {
 
         {/* Footer note */}
         <div className="mt-8 text-center text-xs text-shield-text-lm">
-          <p>Questions? Contact us at <a href="mailto:hello@defjobs.eu" className="text-shield-navy-lt hover:underline">hello@defjobs.eu</a></p>
+          <p>Questions? Contact us at <a href="mailto:hello@defjobs.eu" className="text-shield-link hover:underline">hello@defjobs.eu</a></p>
           <p className="mt-1">This portal link expires on {new Date(data.expires_at).toLocaleDateString()}</p>
         </div>
       </div>

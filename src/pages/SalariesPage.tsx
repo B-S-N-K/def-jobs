@@ -35,7 +35,7 @@ export function SalariesPage() {
 
       {/* Salary Table */}
       <div className="max-w-5xl mx-auto px-4 py-12">
-        <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl overflow-hidden shadow-[0_8px_36px_rgba(0,0,0,0.08)]">
+        <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl overflow-hidden shadow-[0_8px_36px_rgba(0,0,0,0.08)]">
           <div className="grid grid-cols-4 gap-4 px-6 py-3 bg-shield-bg-light border-b border-shield-border-l text-xs font-bold text-shield-text-lm uppercase tracking-wider">
             <span>Role</span>
             <span>Level</span>
@@ -51,7 +51,7 @@ export function SalariesPage() {
                 </span>
               </span>
               <span className="text-shield-text-lm text-sm">{row.country}</span>
-              <span className="font-semibold text-shield-navy-lt text-sm">
+              <span className="font-semibold text-shield-link text-sm">
                 {row.currency}{row.min.toLocaleString()} – {row.currency}{row.max.toLocaleString()}
               </span>
             </div>

@@ -115,7 +115,7 @@ export function JobDetailPage() {
 
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-6">
-            <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl overflow-hidden shadow-[0_8px_36px_rgba(0,0,0,0.08)] relative">
+            <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl overflow-hidden shadow-[0_8px_36px_rgba(0,0,0,0.08)] relative">
               {job.featured && <div className="absolute top-0 left-0 w-full h-1 bg-shield-navy-lt"></div>}
 
               <div className="p-8 border-b border-shield-border-l">
@@ -126,7 +126,7 @@ export function JobDetailPage() {
                   <div>
                     <h1 className="text-2xl sm:text-3xl font-bold text-shield-text-l mb-1">{job.title}</h1>
                     <div className="flex flex-wrap items-center gap-2">
-                      <Link to={`/companies`} className="text-lg text-shield-navy-lt font-medium hover:underline">
+                      <Link to={`/companies`} className="text-lg text-shield-link font-medium hover:underline">
                         {job.company}
                       </Link>
                       {job.is_external && (
@@ -191,7 +191,7 @@ export function JobDetailPage() {
                     <Info className="h-3.5 w-3.5 mt-0.5 flex-shrink-0" />
                     <span>
                       {ext.notice} {ext.removal}{' '}
-                      <a href="mailto:hello@defjobs.eu" className="text-shield-navy-lt hover:underline">hello@defjobs.eu</a>
+                      <a href="mailto:hello@defjobs.eu" className="text-shield-link hover:underline">hello@defjobs.eu</a>
                     </span>
                   </div>
                 )}
@@ -201,7 +201,7 @@ export function JobDetailPage() {
 
           {/* Sidebar */}
           <div className="lg:col-span-1">
-            <div className="bg-white p-6 border-[1.5px] border-shield-border-l rounded-2xl sticky top-24 shadow-[0_8px_36px_rgba(0,0,0,0.08)]">
+            <div className="bg-shield-card-bg p-6 border-[1.5px] border-shield-border-l rounded-2xl sticky top-24 shadow-[0_8px_36px_rgba(0,0,0,0.08)]">
               {job.is_external ? (
                 <>
                   <h3 className="text-xl font-bold text-shield-text-l mb-2 font-heading uppercase tracking-wide">{ext.heading}</h3>
@@ -227,7 +227,7 @@ export function JobDetailPage() {
 
                   {applicationSent ? (
                     <div className="text-center py-8 bg-shield-bg-light rounded-xl border border-shield-border-l">
-                      <CheckCircle className="h-12 w-12 text-shield-navy-lt mx-auto mb-4" />
+                      <CheckCircle className="h-12 w-12 text-shield-link mx-auto mb-4" />
                       <h4 className="text-lg font-bold text-shield-text-l mb-2">{t('job_sent_title')}</h4>
                       <p className="text-shield-text-lm text-sm">{t('job_success')}</p>
                     </div>
@@ -283,7 +283,7 @@ export function JobDetailPage() {
                           type="checkbox"
                           checked={consent}
                           onChange={e => setConsent(e.target.checked)}
-                          className="mt-1 h-4 w-4 rounded border-shield-border-l text-shield-navy-lt focus:ring-shield-navy-lt cursor-pointer"
+                          className="mt-1 h-4 w-4 rounded border-shield-border-l text-shield-link focus:ring-shield-navy-lt cursor-pointer"
                         />
                         <span className="text-xs text-shield-text-lm leading-relaxed">
                           {t('job_consent')}

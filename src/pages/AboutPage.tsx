@@ -21,10 +21,10 @@ export function AboutPage() {
 
       <div className="max-w-4xl mx-auto px-4 py-16">
         {/* Mission */}
-        <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-8 mb-8">
+        <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-8 mb-8">
           <div className="flex items-center gap-3 mb-4">
             <div className="h-10 w-10 bg-shield-navy-lt/10 rounded-xl flex items-center justify-center">
-              <Target className="h-5 w-5 text-shield-navy-lt" />
+              <Target className="h-5 w-5 text-shield-link" />
             </div>
             <h2 className="font-heading font-bold text-2xl text-shield-text-l uppercase tracking-wide">Our Mission</h2>
           </div>
@@ -37,10 +37,10 @@ export function AboutPage() {
         </div>
 
         {/* Why DefJobs */}
-        <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-8 mb-8">
+        <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-8 mb-8">
           <div className="flex items-center gap-3 mb-6">
             <div className="h-10 w-10 bg-shield-navy-lt/10 rounded-xl flex items-center justify-center">
-              <Users className="h-5 w-5 text-shield-navy-lt" />
+              <Users className="h-5 w-5 text-shield-link" />
             </div>
             <h2 className="font-heading font-bold text-2xl text-shield-text-l uppercase tracking-wide">Why DefJobs?</h2>
           </div>
@@ -59,10 +59,10 @@ export function AboutPage() {
         </div>
 
         {/* Coverage */}
-        <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-8 mb-8">
+        <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-8 mb-8">
           <div className="flex items-center gap-3 mb-4">
             <div className="h-10 w-10 bg-shield-navy-lt/10 rounded-xl flex items-center justify-center">
-              <Globe className="h-5 w-5 text-shield-navy-lt" />
+              <Globe className="h-5 w-5 text-shield-link" />
             </div>
             <h2 className="font-heading font-bold text-2xl text-shield-text-l uppercase tracking-wide">What We Cover</h2>
           </div>
@@ -86,7 +86,7 @@ export function AboutPage() {
             <Link to="/jobs" className="bg-shield-navy-lt hover:bg-shield-navy-mid text-white font-bold px-6 py-3 rounded-xl transition-all hover:-translate-y-[1px]">
               Browse Jobs
             </Link>
-            <Link to="/post-job" className="bg-white hover:bg-shield-bg-light text-shield-black font-bold px-6 py-3 rounded-xl transition-all hover:-translate-y-[1px]">
+            <Link to="/post-job" className="bg-white hover:bg-slate-100 text-shield-black font-bold px-6 py-3 rounded-xl transition-all hover:-translate-y-[1px]">
               Post a Job
             </Link>
           </div>

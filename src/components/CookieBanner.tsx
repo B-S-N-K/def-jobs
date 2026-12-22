@@ -126,7 +126,7 @@ export function CookieBanner() {
         />
 
         {/* Panel */}
-        <div className="relative z-10 w-full max-w-lg bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl max-h-[85vh] overflow-y-auto">
+        <div className="relative z-10 w-full max-w-lg bg-shield-card-bg rounded-t-2xl sm:rounded-2xl shadow-2xl max-h-[85vh] overflow-y-auto">
           {/* Header */}
           <div className="p-5 border-b border-shield-border-l">
             <h2 className="font-heading font-bold text-lg text-shield-text-l uppercase tracking-wide">
@@ -134,8 +134,8 @@ export function CookieBanner() {
             </h2>
             <p className="text-shield-text-lm text-xs mt-1 leading-relaxed">
               Choose which cookies you allow. You can change these settings at any time via the "Cookie Settings" link in the footer.
-              Read our <Link to="/privacy" className="text-shield-navy-lt hover:underline">Privacy Policy</Link> and{' '}
-              <Link to="/cookies" className="text-shield-navy-lt hover:underline">Cookie Policy</Link>.
+              Read our <Link to="/privacy" className="text-shield-link hover:underline">Privacy Policy</Link> and{' '}
+              <Link to="/cookies" className="text-shield-link hover:underline">Cookie Policy</Link>.
             </p>
           </div>
 

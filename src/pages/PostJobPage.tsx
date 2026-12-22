@@ -61,7 +61,7 @@ export function PostJobPage() {
   if (submitted) {
     return (
       <div className="min-h-screen bg-shield-bg-light flex items-center justify-center px-4">
-        <div className="max-w-md w-full bg-white border-[1.5px] border-shield-border-l rounded-2xl p-10 text-center shadow-[0_8px_36px_rgba(0,0,0,0.1)]">
+        <div className="max-w-md w-full bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-10 text-center shadow-[0_8px_36px_rgba(0,0,0,0.1)]">
           <div className="flex justify-center mb-6">
             <div className="h-20 w-20 bg-green-50 rounded-full flex items-center justify-center">
               <CheckCircle className="h-10 w-10 text-green-500" />
@@ -72,7 +72,7 @@ export function PostJobPage() {
           </h1>
           <p className="text-shield-text-lm text-sm leading-relaxed mb-8">
             {done.text}{' '}
-            <a href="mailto:hello@defjobs.eu" className="text-shield-navy-lt hover:underline">hello@defjobs.eu</a>.
+            <a href="mailto:hello@defjobs.eu" className="text-shield-link hover:underline">hello@defjobs.eu</a>.
           </p>
           <Link
             to="/"
@@ -91,19 +91,19 @@ export function PostJobPage() {
       <div className="max-w-3xl mx-auto relative z-10">
         <div className="text-center mb-12">
           <div className="inline-flex items-center justify-center p-3 bg-shield-navy-lt/10 rounded-full mb-4 border border-shield-navy-lt/20">
-            <Rocket className="h-8 w-8 text-shield-navy-lt" />
+            <Rocket className="h-8 w-8 text-shield-link" />
           </div>
           <h1 className="font-heading text-4xl font-extrabold text-shield-text-l mb-4 tracking-tight uppercase">{t('post_title')}</h1>
           <p className="text-shield-text-lm text-lg">{t('post_sub')}</p>
         </div>
 
-        <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl shadow-[0_8px_36px_rgba(0,0,0,0.13)] overflow-hidden">
+        <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl shadow-[0_8px_36px_rgba(0,0,0,0.13)] overflow-hidden">
           <form onSubmit={handleSubmit} className="p-8 space-y-8">
 
             {/* Job Details Section */}
             <div>
               <h3 className="text-lg font-bold text-shield-text-l mb-6 flex items-center gap-2 font-heading border-b border-shield-border-l pb-2 uppercase">
-                <Briefcase className="h-5 w-5 text-shield-navy-lt" />
+                <Briefcase className="h-5 w-5 text-shield-link" />
                 {t('post_params')}
               </h3>
               <div className="grid grid-cols-1 gap-6">
@@ -180,7 +180,7 @@ export function PostJobPage() {
 
             <div className="pt-4">
               <h3 className="text-lg font-bold text-shield-text-l mb-6 flex items-center gap-2 font-heading border-b border-shield-border-l pb-2 uppercase">
-                <Building2 className="h-5 w-5 text-shield-navy-lt" />
+                <Building2 className="h-5 w-5 text-shield-link" />
                 {t('post_base')}
               </h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -216,7 +216,7 @@ export function PostJobPage() {
 
             <div className="pt-4">
               <h3 className="text-lg font-bold text-shield-text-l mb-6 flex items-center gap-2 font-heading border-b border-shield-border-l pb-2 uppercase">
-                <FileText className="h-5 w-5 text-shield-navy-lt" />
+                <FileText className="h-5 w-5 text-shield-link" />
                 {t('post_briefing')}
               </h3>
               <textarea
@@ -236,7 +236,7 @@ export function PostJobPage() {
               <div className="relative z-10">
                 <p className="text-shield-text-l font-bold font-heading uppercase text-sm mb-1">{t('post_promo_title')}</p>
                 <p className="text-sm text-shield-text-lm mb-3">{t('post_promo_desc')}</p>
-                <Link to="/pricing" onClick={() => window.scrollTo(0, 0)} className="inline-flex items-center gap-1.5 text-shield-navy-lt text-sm font-semibold hover:underline">
+                <Link to="/pricing" onClick={() => window.scrollTo(0, 0)} className="inline-flex items-center gap-1.5 text-shield-link text-sm font-semibold hover:underline">
                   {t('post_promo_link')}
                 </Link>
               </div>

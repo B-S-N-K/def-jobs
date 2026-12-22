@@ -15,7 +15,7 @@ export function CookiesPage() {
       </div>
 
       <div className="max-w-3xl mx-auto px-4 py-16">
-        <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-8 space-y-8">
+        <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-8 space-y-8">
 
           <section>
             <h2 className="font-heading font-bold text-xl text-shield-text-l uppercase tracking-wide mb-3">1. What Are Cookies</h2>
@@ -36,7 +36,7 @@ export function CookiesPage() {
           <section>
             <h2 className="font-heading font-bold text-xl text-shield-text-l uppercase tracking-wide mb-3">3. Cookie Categories</h2>
 
-            <h3 className="font-heading font-bold text-base text-shield-navy-lt uppercase tracking-wide mb-2 mt-6">
+            <h3 className="font-heading font-bold text-base text-shield-link uppercase tracking-wide mb-2 mt-6">
               3.1 Strictly Necessary Cookies
             </h3>
             <p className="text-shield-text-lm leading-relaxed text-sm mb-4">
@@ -61,6 +61,12 @@ export function CookiesPage() {
                     <td className="p-3 text-shield-text-lm text-xs">DefJobs (1st party)</td>
                   </tr>
                   <tr>
+                    <td className="p-3 font-mono text-xs">defjobs-theme</td>
+                    <td className="p-3 text-shield-text-lm text-xs">Remembers your light or dark display choice (set only when you use the theme switch; stored in local storage)</td>
+                    <td className="p-3 text-shield-text-lm text-xs">Until you clear it</td>
+                    <td className="p-3 text-shield-text-lm text-xs">DefJobs (1st party)</td>
+                  </tr>
+                  <tr>
                     <td className="p-3 font-mono text-xs">sb-*-auth-token</td>
                     <td className="p-3 text-shield-text-lm text-xs">Authentication session (platform administrator login only, not set for visitors)</td>
                     <td className="p-3 text-shield-text-lm text-xs">Session / 1 hour</td>
@@ -77,7 +83,7 @@ export function CookiesPage() {
             </div>
 
             {/* ANALYTICS */}
-            <h3 className="font-heading font-bold text-base text-shield-navy-lt uppercase tracking-wide mb-2 mt-8">
+            <h3 className="font-heading font-bold text-base text-shield-link uppercase tracking-wide mb-2 mt-8">
               3.2 Analytics Cookies - Require Consent
             </h3>
             <p className="text-shield-text-lm leading-relaxed text-sm mb-4">
@@ -117,7 +123,7 @@ export function CookiesPage() {
             </p>
 
             {/* MARKETING */}
-            <h3 className="font-heading font-bold text-base text-shield-navy-lt uppercase tracking-wide mb-2 mt-8">
+            <h3 className="font-heading font-bold text-base text-shield-link uppercase tracking-wide mb-2 mt-8">
               3.3 Marketing Cookies - Require Consent
             </h3>
             <p className="text-shield-text-lm leading-relaxed text-sm mb-4">
@@ -209,7 +215,7 @@ export function CookiesPage() {
             <h2 className="font-heading font-bold text-xl text-shield-text-l uppercase tracking-wide mb-3">7. Contact</h2>
             <p className="text-shield-text-lm leading-relaxed">
               For questions about our use of cookies, contact us at{' '}
-              <a href="mailto:hello@defjobs.eu" className="text-shield-navy-lt hover:underline">
+              <a href="mailto:hello@defjobs.eu" className="text-shield-link hover:underline">
                 hello@defjobs.eu
               </a>
             </p>

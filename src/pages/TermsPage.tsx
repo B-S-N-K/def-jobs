@@ -15,7 +15,7 @@ export function TermsPage() {
       </div>
 
       <div className="max-w-3xl mx-auto px-4 py-16">
-        <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-8 space-y-8">
+        <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-8 space-y-8">
 
           <section>
             <h2 className="font-heading font-bold text-xl text-shield-text-l uppercase tracking-wide mb-3">1. Introduction and Scope</h2>
@@ -24,8 +24,8 @@ export function TermsPage() {
             </p>
             <p className="text-shield-text-lm leading-relaxed">
               By accessing or using the Platform, you agree to these Terms, our{' '}
-              <Link to="/privacy" className="text-shield-navy-lt hover:underline">Privacy Policy</Link>, and our{' '}
-              <Link to="/cookies" className="text-shield-navy-lt hover:underline">Cookie Policy</Link>.
+              <Link to="/privacy" className="text-shield-link hover:underline">Privacy Policy</Link>, and our{' '}
+              <Link to="/cookies" className="text-shield-link hover:underline">Cookie Policy</Link>.
               If you do not agree, please do not use the Platform.
             </p>
           </section>
@@ -44,7 +44,7 @@ export function TermsPage() {
           <section>
             <h2 className="font-heading font-bold text-xl text-shield-text-l uppercase tracking-wide mb-3">3. Services Description</h2>
 
-            <h3 className="font-heading font-bold text-sm text-shield-navy-lt uppercase tracking-wide mb-2 mt-4">3.1 For Candidates (free)</h3>
+            <h3 className="font-heading font-bold text-sm text-shield-link uppercase tracking-wide mb-2 mt-4">3.1 For Candidates (free)</h3>
             <ul className="list-disc list-inside text-shield-text-lm space-y-2 text-sm leading-relaxed">
               <li>Browse and search job listings in European defense and aerospace</li>
               <li>Apply to listings with a CV upload (the employer receives your application through a secure portal)</li>
@@ -52,24 +52,24 @@ export function TermsPage() {
               <li>Subscribe to job alerts</li>
             </ul>
 
-            <h3 className="font-heading font-bold text-sm text-shield-navy-lt uppercase tracking-wide mb-2 mt-4">3.2 For Employers (paid)</h3>
+            <h3 className="font-heading font-bold text-sm text-shield-link uppercase tracking-wide mb-2 mt-4">3.2 For Employers (paid)</h3>
             <ul className="list-disc list-inside text-shield-text-lm space-y-2 text-sm leading-relaxed">
               <li>Submit job listings under the selected pricing plan. We review every listing before it is published</li>
               <li>Receive candidate applications through a secure employer portal link</li>
               <li>Optional services such as social media promotion, as described on the pricing page</li>
             </ul>
             <p className="text-shield-text-lm leading-relaxed text-sm mt-2">
-              Pricing is on the <Link to="/pricing" className="text-shield-navy-lt hover:underline">Pricing page</Link>. All prices exclude VAT unless stated otherwise.
+              Pricing is on the <Link to="/pricing" className="text-shield-link hover:underline">Pricing page</Link>. All prices exclude VAT unless stated otherwise.
             </p>
 
-            <h3 className="font-heading font-bold text-sm text-shield-navy-lt uppercase tracking-wide mb-2 mt-4">3.3 External listings</h3>
+            <h3 className="font-heading font-bold text-sm text-shield-link uppercase tracking-wide mb-2 mt-4">3.3 External listings</h3>
             <ul className="list-disc list-inside text-shield-text-lm space-y-2 text-sm leading-relaxed">
               <li>We may publish short summaries, written by us, of publicly available job openings, with a link to the employer&apos;s own careers page</li>
               <li>DefJobs is not affiliated with these employers and does not imply any partnership or endorsement</li>
               <li>Applications for external listings are made on the employer&apos;s website and are governed by the employer&apos;s own terms and privacy policy. DefJobs does not receive them</li>
               <li>We count anonymous clicks on the apply button (listing ID and timestamp only)</li>
               <li>An employer may ask us to remove an external listing at any time by writing to{' '}
-                <a href="mailto:hello@defjobs.eu" className="text-shield-navy-lt hover:underline">hello@defjobs.eu</a>
+                <a href="mailto:hello@defjobs.eu" className="text-shield-link hover:underline">hello@defjobs.eu</a>
               </li>
             </ul>
           </section>
@@ -77,7 +77,7 @@ export function TermsPage() {
           <section>
             <h2 className="font-heading font-bold text-xl text-shield-text-l uppercase tracking-wide mb-3">4. User Obligations</h2>
 
-            <h3 className="font-heading font-bold text-sm text-shield-navy-lt uppercase tracking-wide mb-2 mt-4">4.1 General obligations</h3>
+            <h3 className="font-heading font-bold text-sm text-shield-link uppercase tracking-wide mb-2 mt-4">4.1 General obligations</h3>
             <ul className="list-disc list-inside text-shield-text-lm space-y-2 text-sm leading-relaxed">
               <li>Provide accurate and truthful information</li>
               <li>Do not impersonate others or misrepresent affiliation</li>
@@ -86,7 +86,7 @@ export function TermsPage() {
               <li>Do not upload malicious files or interfere with platform security</li>
             </ul>
 
-            <h3 className="font-heading font-bold text-sm text-shield-navy-lt uppercase tracking-wide mb-2 mt-4">4.2 Employer-specific obligations</h3>
+            <h3 className="font-heading font-bold text-sm text-shield-link uppercase tracking-wide mb-2 mt-4">4.2 Employer-specific obligations</h3>
             <ul className="list-disc list-inside text-shield-text-lm space-y-2 text-sm leading-relaxed">
               <li>Submit only genuine, lawful job listings for real positions, on behalf of the company named in the listing</li>
               <li>Do not post discriminatory listings (EU Directive 2000/78/EC, Czech Act No. 198/2009 Coll.)</li>
@@ -98,7 +98,7 @@ export function TermsPage() {
               <li>Delete downloaded CVs once the recruitment process for the relevant position is complete</li>
             </ul>
 
-            <h3 className="font-heading font-bold text-sm text-shield-navy-lt uppercase tracking-wide mb-2 mt-4">4.3 Candidate-specific obligations</h3>
+            <h3 className="font-heading font-bold text-sm text-shield-link uppercase tracking-wide mb-2 mt-4">4.3 Candidate-specific obligations</h3>
             <ul className="list-disc list-inside text-shield-text-lm space-y-2 text-sm leading-relaxed">
               <li>Submit only your own CV and personal information</li>
               <li>Do not submit fraudulent or misleading applications</li>
@@ -119,7 +119,7 @@ export function TermsPage() {
             </p>
             <p className="text-shield-text-lm leading-relaxed text-sm">
               <strong>Refund policy:</strong> full refund within 14 days if the listing has not yet been published. After publication, refunds are handled case by case. Contact{' '}
-              <a href="mailto:hello@defjobs.eu" className="text-shield-navy-lt hover:underline">hello@defjobs.eu</a> for refund requests.
+              <a href="mailto:hello@defjobs.eu" className="text-shield-link hover:underline">hello@defjobs.eu</a> for refund requests.
             </p>
           </section>
 
@@ -144,7 +144,7 @@ export function TermsPage() {
             <h2 className="font-heading font-bold text-xl text-shield-text-l uppercase tracking-wide mb-3">9. Account Termination</h2>
             <p className="text-shield-text-lm leading-relaxed text-sm">
               We may suspend or terminate access for violations of these Terms, fraudulent content or misuse of data. You may stop using the Platform at any time or contact{' '}
-              <a href="mailto:hello@defjobs.eu" className="text-shield-navy-lt hover:underline">hello@defjobs.eu</a> to have your data removed.
+              <a href="mailto:hello@defjobs.eu" className="text-shield-link hover:underline">hello@defjobs.eu</a> to have your data removed.
             </p>
           </section>
 
@@ -155,7 +155,7 @@ export function TermsPage() {
             </p>
             <p className="text-shield-text-lm leading-relaxed text-sm">
               For consumer disputes, EU residents may use the Online Dispute Resolution (ODR) platform at{' '}
-              <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" className="text-shield-navy-lt hover:underline">
+              <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer" className="text-shield-link hover:underline">
                 ec.europa.eu/consumers/odr
               </a>.
             </p>

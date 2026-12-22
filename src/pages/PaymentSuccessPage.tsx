@@ -12,7 +12,7 @@ export function PaymentSuccessPage() {
 
   return (
     <div className="min-h-screen bg-shield-bg-light flex items-center justify-center px-4">
-      <div className="max-w-md w-full bg-white border-[1.5px] border-shield-border-l rounded-2xl p-10 text-center shadow-[0_8px_36px_rgba(0,0,0,0.1)]">
+      <div className="max-w-md w-full bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-10 text-center shadow-[0_8px_36px_rgba(0,0,0,0.1)]">
         <div className="flex justify-center mb-6">
           <div className="h-20 w-20 bg-green-50 rounded-full flex items-center justify-center">
             <CheckCircle className="h-10 w-10 text-green-500" />
@@ -22,7 +22,7 @@ export function PaymentSuccessPage() {
           Payment Successful!
         </h1>
         {plan && (
-          <p className="text-shield-navy-lt font-semibold text-sm mb-4">
+          <p className="text-shield-link font-semibold text-sm mb-4">
             {plan} Plan Activated
           </p>
         )}

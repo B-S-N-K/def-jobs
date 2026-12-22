@@ -188,7 +188,7 @@ export function PricingPage() {
   };
 
   function CellValue({ value }: { value: boolean | string }) {
-    if (value === true) return <Check className="h-4 w-4 text-shield-navy-lt mx-auto" />;
+    if (value === true) return <Check className="h-4 w-4 text-shield-link mx-auto" />;
     if (value === false) return <X className="h-4 w-4 text-shield-border-l mx-auto" />;
     return <span className="text-xs text-shield-text-lm">{value}</span>;
   }
@@ -217,7 +217,7 @@ export function PricingPage() {
           {PLANS.map((plan) => (
             <div
               key={plan.id}
-              className={`bg-white border-[1.5px] ${plan.color} rounded-2xl p-6 flex flex-col relative hover:shadow-[0_8px_36px_rgba(0,0,0,0.1)] transition-all ${plan.badge ? 'ring-2 ring-shield-navy-lt ring-offset-2' : ''}`}
+              className={`bg-shield-card-bg border-[1.5px] ${plan.color} rounded-2xl p-6 flex flex-col relative hover:shadow-[0_8px_36px_rgba(0,0,0,0.1)] transition-all ${plan.badge ? 'ring-2 ring-shield-navy-lt ring-offset-2' : ''}`}
             >
               {plan.badge && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-shield-navy-lt text-white text-xs font-bold px-4 py-1 rounded-full whitespace-nowrap">
@@ -241,7 +241,7 @@ export function PricingPage() {
               <ul className="space-y-2.5 mb-8 flex-grow">
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2 text-sm text-shield-text-l">
-                    <Check className="h-4 w-4 text-shield-navy-lt mt-0.5 flex-shrink-0" />
+                    <Check className="h-4 w-4 text-shield-link mt-0.5 flex-shrink-0" />
                     {feature}
                   </li>
                 ))}
@@ -271,7 +271,7 @@ export function PricingPage() {
         <div className="text-center mb-12">
           <button
             onClick={() => setShowComparison(!showComparison)}
-            className="inline-flex items-center gap-2 text-shield-navy-lt font-semibold text-sm hover:underline"
+            className="inline-flex items-center gap-2 text-shield-link font-semibold text-sm hover:underline"
           >
             {showComparison ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
             {showComparison ? t('new_pricing_compare_hide') : t('new_pricing_compare_show')}
@@ -280,7 +280,7 @@ export function PricingPage() {
 
         {/* Comparison Table */}
         {showComparison && (
-          <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl overflow-hidden mb-16 overflow-x-auto">
+          <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl overflow-hidden mb-16 overflow-x-auto">
             <table className="w-full min-w-[600px]">
               <thead>
                 <tr className="bg-shield-bg-light border-b border-shield-border-l">
@@ -294,7 +294,7 @@ export function PricingPage() {
                 {COMPARISON.map((section) => (
                   <React.Fragment key={section.category}>
                     <tr className="bg-shield-bg-light/50">
-                      <td colSpan={5} className="px-6 py-2 text-xs font-bold text-shield-navy-lt uppercase tracking-wider">{section.category}</td>
+                      <td colSpan={5} className="px-6 py-2 text-xs font-bold text-shield-link uppercase tracking-wider">{section.category}</td>
                     </tr>
                     {section.rows.map((row) => (
                       <tr key={row.feature} className="border-b border-shield-border-l last:border-0 hover:bg-shield-bg-light/30">
@@ -313,7 +313,7 @@ export function PricingPage() {
         )}
 
         {/* USP Section */}
-        <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-8 mb-12">
+        <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-8 mb-12">
           <h2 className="font-heading font-bold text-2xl text-shield-text-l uppercase tracking-wide text-center mb-2">
             {t('new_pricing_usp_title')}
           </h2>
@@ -327,7 +327,7 @@ export function PricingPage() {
               { stat: t('new_pricing_usp_3_stat'), label: t('new_pricing_usp_3_label') },
             ].map(item => (
               <div key={item.stat} className="text-center border-[1.5px] border-shield-border-l rounded-xl p-6">
-                <div className="font-heading font-extrabold text-4xl text-shield-navy-lt mb-2">{item.stat}</div>
+                <div className="font-heading font-extrabold text-4xl text-shield-link mb-2">{item.stat}</div>
                 <div className="text-shield-text-lm text-sm">{item.label}</div>
               </div>
             ))}
@@ -342,27 +342,27 @@ export function PricingPage() {
           <p className="text-shield-text-lm text-sm text-center mb-8">{t('new_pricing_addons_sub')}</p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {ADDONS.map((addon) => (
-              <div key={addon.name} className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-6 hover:shadow-[0_8px_36px_rgba(0,0,0,0.08)] transition-all">
+              <div key={addon.name} className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-6 hover:shadow-[0_8px_36px_rgba(0,0,0,0.08)] transition-all">
                 <div className="h-10 w-10 bg-shield-navy-lt/10 rounded-xl flex items-center justify-center mb-4">
-                  <addon.icon className="h-5 w-5 text-shield-navy-lt" />
+                  <addon.icon className="h-5 w-5 text-shield-link" />
                 </div>
                 <h3 className="font-bold text-shield-text-l text-sm mb-2">{addon.name}</h3>
                 <p className="text-shield-text-lm text-xs leading-relaxed mb-3">{addon.desc}</p>
-                <span className="text-shield-navy-lt font-bold text-sm">{addon.price}</span>
+                <span className="text-shield-link font-bold text-sm">{addon.price}</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Defense-specific features */}
-        <div className="bg-white border-[1.5px] border-shield-border-l rounded-2xl p-8 mb-12">
+        <div className="bg-shield-card-bg border-[1.5px] border-shield-border-l rounded-2xl p-8 mb-12">
           <h2 className="font-heading font-bold text-2xl text-shield-text-l uppercase tracking-wide text-center mb-8">
             {t('new_pricing_defense_title')}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {DEFENSE_FEATURES.map(item => (
               <div key={item.title} className="flex items-start gap-3 p-4 border-[1.5px] border-shield-border-l rounded-xl">
-                <Check className="h-4 w-4 text-shield-navy-lt mt-0.5 flex-shrink-0" />
+                <Check className="h-4 w-4 text-shield-link mt-0.5 flex-shrink-0" />
                 <div>
                   <h3 className="font-bold text-shield-text-l text-sm mb-1">{item.title}</h3>
                   <p className="text-shield-text-lm text-xs leading-relaxed">{item.desc}</p>
