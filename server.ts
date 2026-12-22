@@ -1075,6 +1075,68 @@ async function startServer() {
     }
   });
 
+  // Admin: full record of one listing for the edit dialog (includes the employer URL, which is never public)
+  app.get("/api/admin/jobs/:id", requireAdmin, async (req, res) => {
+    try {
+      const { data, error } = await supabaseAdmin
+        .from("jobs")
+        .select("*")
+        .eq("id", req.params.id)
+        .single();
+      if (error || !data) return res.status(404).json({ error: "Listing not found" });
+      res.json({ ...data, is_external: Boolean(data.is_external), tags: parseTags(data.tags) });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to load listing" });
+    }
+  });
+
+  // Admin: edits the content of a listing. Plan, approval and the way candidates apply stay as they are.
+  app.put("/api/admin/jobs/:id", requireAdmin, async (req, res) => {
+    try {
+      const { data: existing, error: findError } = await supabaseAdmin
+        .from("jobs")
+        .select("id, is_external")
+        .eq("id", req.params.id)
+        .single();
+      if (findError || !existing) return res.status(404).json({ error: "Listing not found" });
+
+      const { title, company, location, type, salary, description, tags, language, externalUrl } = req.body;
+      if (!clip(title, 200) || !clip(company, 200) || !clip(location, 200) || !clip(description, 8000)) {
+        return res.status(400).json({ error: "Title, company, location and description are required" });
+      }
+
+      const cleanTags = Array.isArray(tags)
+        ? tags.map((t: unknown) => clip(t, 40)).filter(Boolean).slice(0, 12)
+        : [];
+
+      const update: Record<string, unknown> = {
+        title: clip(title, 200),
+        company: clip(company, 200),
+        location: clip(location, 200),
+        type: clip(type, 50) || "Full-time",
+        salary: clip(salary, 100),
+        description: clip(description, 8000),
+        tags: JSON.stringify(cleanTags),
+        language: clip(language, 5) || "en",
+      };
+
+      if (existing.is_external) {
+        const url = parseHttpUrl(externalUrl);
+        if (!url) return res.status(400).json({ error: "A valid http(s) URL is required" });
+        update.external_url = url.toString();
+      }
+
+      const { error } = await supabaseAdmin.from("jobs").update(update).eq("id", req.params.id);
+      if (error) {
+        console.error("Supabase error (admin edit job):", error);
+        return res.status(500).json({ error: "Failed to save changes" });
+      }
+      res.json({ success: true });
+    } catch (error) {
+      res.status(500).json({ error: "Failed to save changes" });
+    }
+  });
+
   // Sets the listing plan. The older boolean 'featured' still works: true = featured, false = post.
   app.patch("/api/jobs/:id", requireAdmin, async (req, res) => {
     try {
@@ -1125,4 +1187,4 @@ async function startServer() {
   setInterval(refreshPromotedListings, 60 * 60 * 1000).unref();
 }
 
-startServer();
+startServer();

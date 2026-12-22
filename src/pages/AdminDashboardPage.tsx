@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Shield, LogOut, Plus, Trash2, Eye, Mail, Bell, MessageSquare, RotateCcw,
-  AlertTriangle, Users, CheckCircle, ExternalLink, BarChart3, Link2, Clock,
+  AlertTriangle, Users, CheckCircle, ExternalLink, BarChart3, Link2, Clock, Pencil,
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 
@@ -52,6 +52,18 @@ const emptyExternalForm = {
   externalUrl: '',
 };
 
+const emptyEditForm = {
+  title: '',
+  company: '',
+  location: '',
+  type: 'Full-time',
+  salary: '',
+  tags: '',
+  language: 'en',
+  description: '',
+  externalUrl: '',
+};
+
 const inputClass =
   'w-full bg-shield-bg-light border-[1.5px] border-shield-border-l rounded-xl px-3 py-2.5 text-sm text-shield-text-l outline-none focus:border-shield-navy-lt transition-colors';
 const labelClass = 'block text-xs font-bold text-shield-text-lm mb-1.5 uppercase tracking-wider';
@@ -82,6 +94,13 @@ export function AdminDashboardPage() {
   >(null);
   const [publishing, setPublishing] = useState(false);
   const [pendingPlans, setPendingPlans] = useState<Record<number, string>>({});
+
+  // edit dialog for an existing listing
+  const [editId, setEditId] = useState<number | null>(null);
+  const [editExternal, setEditExternal] = useState(false);
+  const [editForm, setEditForm] = useState(emptyEditForm);
+  const [editLoading, setEditLoading] = useState(false);
+  const [editSaving, setEditSaving] = useState(false);
 
   // ---------- auth ----------
 
@@ -259,6 +278,64 @@ export function AdminDashboardPage() {
     }
   };
 
+  const handleOpenEdit = async (id: number) => {
+    setEditId(id);
+    setEditLoading(true);
+    try {
+      const res = await authFetch(`/api/admin/jobs/${id}`);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Could not load the listing');
+      setEditExternal(Boolean(data.is_external));
+      setEditForm({
+        title: data.title || '',
+        company: data.company || '',
+        location: data.location || '',
+        type: data.type || 'Full-time',
+        salary: data.salary || '',
+        tags: Array.isArray(data.tags) ? data.tags.join(', ') : '',
+        language: data.language || 'en',
+        description: data.description || '',
+        externalUrl: data.external_url || '',
+      });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : '';
+      if (message !== 'Unauthorized' && message !== 'No session') alert(message || 'Could not load the listing');
+      setEditId(null);
+    } finally {
+      setEditLoading(false);
+    }
+  };
+
+  const handleSaveEdit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (editId === null) return;
+    setEditSaving(true);
+    try {
+      const res = await authFetch(`/api/admin/jobs/${editId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...editForm,
+          tags: editForm.tags.split(',').map(t => t.trim()).filter(Boolean),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        setEditId(null);
+        fetchAll();
+      } else {
+        alert(data.error || 'Could not save the changes');
+      }
+    } catch {
+      // authFetch already redirects to the login when the session has expired
+    } finally {
+      setEditSaving(false);
+    }
+  };
+
+  const setEdit = (field: keyof typeof emptyEditForm, value: string) =>
+    setEditForm(prev => ({ ...prev, [field]: value }));
+
   const handleConfirm = async () => {
     if (!confirmDialog) return;
     setPublishing(true);
@@ -364,6 +441,9 @@ export function AdminDashboardPage() {
                         <option key={value} value={value}>{label}</option>
                       ))}
                     </select>
+                    <button onClick={() => handleOpenEdit(job.id)} className="p-2 text-shield-text-lm hover:text-shield-link transition-colors" title="Edit">
+                      <Pencil className="h-4 w-4" />
+                    </button>
                     <button onClick={() => navigate(`/jobs/${job.id}`)} className="p-2 text-shield-text-lm hover:text-shield-link transition-colors" title="View">
                       <Eye className="h-4 w-4" />
                     </button>
@@ -794,6 +874,96 @@ export function AdminDashboardPage() {
       </div>
 
       {/* Confirmation dialog */}
+      {editId !== null && (
+        <div
+          className="fixed inset-0 bg-black/60 z-50 flex items-start justify-center px-4 py-8 overflow-y-auto"
+          onClick={() => !editSaving && setEditId(null)}
+        >
+          <div className="bg-shield-card-bg rounded-2xl p-6 max-w-2xl w-full shadow-2xl" onClick={e => e.stopPropagation()}>
+            <h3 className="font-heading font-bold text-lg text-shield-text-l uppercase mb-1">Edit listing</h3>
+            <p className="text-shield-text-lm text-sm mb-4">Changes are visible on defjobs.eu immediately. The plan is changed in the list.</p>
+            {editLoading ? (
+              <div className="py-12 text-center text-shield-text-lm text-sm">Loading...</div>
+            ) : (
+              <form onSubmit={handleSaveEdit} className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className={labelClass}>Job Title</label>
+                    <input type="text" required className={inputClass} value={editForm.title} onChange={e => setEdit('title', e.target.value)} />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Company</label>
+                    <input type="text" required className={inputClass} value={editForm.company} onChange={e => setEdit('company', e.target.value)} />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Location</label>
+                    <input type="text" required className={inputClass} value={editForm.location} onChange={e => setEdit('location', e.target.value)} />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Employment Type</label>
+                    <select className={inputClass} value={editForm.type} onChange={e => setEdit('type', e.target.value)}>
+                      {!['Full-time', 'Contract', 'Part-time', 'Temporary'].includes(editForm.type) && (
+                        <option>{editForm.type}</option>
+                      )}
+                      <option>Full-time</option>
+                      <option>Contract</option>
+                      <option>Part-time</option>
+                      <option>Temporary</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className={labelClass}>Salary (optional)</label>
+                    <input type="text" className={inputClass} value={editForm.salary} onChange={e => setEdit('salary', e.target.value)} />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Tags (comma separated)</label>
+                    <input type="text" className={inputClass} value={editForm.tags} onChange={e => setEdit('tags', e.target.value)} />
+                  </div>
+                  <div>
+                    <label className={labelClass}>Listing Language</label>
+                    <select className={inputClass} value={editForm.language} onChange={e => setEdit('language', e.target.value)}>
+                      <option value="en">English</option>
+                      <option value="cs">Čeština</option>
+                      <option value="de">Deutsch</option>
+                      <option value="fr">Français</option>
+                      <option value="it">Italiano</option>
+                      <option value="sv">Svenska</option>
+                    </select>
+                  </div>
+                  {editExternal && (
+                    <div>
+                      <label className={labelClass}>Employer's Job URL</label>
+                      <input type="url" required className={inputClass} value={editForm.externalUrl} onChange={e => setEdit('externalUrl', e.target.value)} />
+                    </div>
+                  )}
+                </div>
+                <div>
+                  <label className={labelClass}>Description</label>
+                  <textarea rows={12} required className={inputClass} value={editForm.description} onChange={e => setEdit('description', e.target.value)} />
+                </div>
+                <div className="flex justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setEditId(null)}
+                    disabled={editSaving}
+                    className="text-sm font-semibold px-4 py-2 rounded-xl border border-shield-border-l text-shield-text-lm hover:text-shield-text-l transition-colors disabled:opacity-50"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={editSaving}
+                    className="text-sm font-bold px-5 py-2 rounded-xl bg-shield-navy-lt hover:bg-shield-navy-mid text-white transition-colors disabled:opacity-50"
+                  >
+                    {editSaving ? 'Saving...' : 'Save changes'}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
+
       {confirmDialog && (() => {
         const isCreate = confirmDialog.kind === 'create';
         const info = isCreate
